@@ -6,6 +6,9 @@ interface FormFieldProps {
   type: "text" | "email" | "password";
   autoComplete: string;
   placeholder: string;
+  value: string;
+  errors: string[] | undefined;
+  onChange: (value: string) => void;
 }
 
 export function FormField({
@@ -14,7 +17,13 @@ export function FormField({
   type,
   autoComplete,
   placeholder,
+  value,
+  errors,
+  onChange,
 }: FormFieldProps) {
+  const errorId = `${id}-error`;
+  const hasErrors = errors !== undefined && errors.length > 0;
+
   return (
     <div className={styles.field}>
       <label className={styles.label} htmlFor={id}>
@@ -22,13 +31,23 @@ export function FormField({
       </label>
       <input
         id={id}
-        name={id}
         className={styles.input}
         type={type}
         autoComplete={autoComplete}
         placeholder={placeholder}
+        value={value}
         required
+        aria-invalid={hasErrors}
+        aria-describedby={hasErrors ? errorId : undefined}
+        onChange={(event) => {
+          onChange(event.target.value);
+        }}
       />
+      {hasErrors && (
+        <p id={errorId} className={styles.fieldError}>
+          {errors.join(" ")}
+        </p>
+      )}
     </div>
   );
 }
