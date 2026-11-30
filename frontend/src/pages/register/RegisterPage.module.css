@@ -202,27 +202,3 @@
   color: var(--accent);
   text-decoration: underline;
 }
-
-@media (max-width: 960px) {
-  .page {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    display: none;
-  }
-
-  .panel {
-    padding: 96px 24px 48px;
-  }
-
-  .backLink {
-    top: 32px;
-    right: 24px;
-  }
-
-  .title {
-    font-size: 40px;
-    line-height: 44px;
-  }
-}
