@@ -1,8 +1,10 @@
+import type { RegisterField } from "../../api/auth";
 import { FormField } from "./FormField";
 import styles from "./RegisterPage.module.css";
+import { useRegisterForm } from "./useRegisterForm";
 
 interface FieldConfig {
-  name: "first_name" | "last_name" | "email" | "password";
+  name: RegisterField;
   label: string;
   type: "text" | "email" | "password";
   autoComplete: string;
@@ -44,23 +46,47 @@ const ACCOUNT_FIELDS: FieldConfig[] = [
 ];
 
 export function RegisterForm() {
-  return (
-    <form
-      className={styles.form}
-      onSubmit={(event) => {
-        event.preventDefault();
+  const { values, errors, status, setField, submit } = useRegisterForm();
+
+  if (status === "success") {
+    return (
+      <p className={styles.success} role="status">
+        ¡Tu cuenta fue creada! Ya iniciaste sesión.
+      </p>
+    );
+  }
+
+  const renderField = (field: FieldConfig) => (
+    <FormField
+      key={field.name}
+      id={field.name}
+      label={field.label}
+      type={field.type}
+      autoComplete={field.autoComplete}
+      placeholder={field.placeholder}
+      value={values[field.name]}
+      errors={errors[field.name]}
+      onChange={(value) => {
+        setField(field.name, value);
       }}
-    >
-      <div className={styles.nameRow}>
-        {NAME_FIELDS.map((field) => (
-          <FormField key={field.name} id={field.name} {...field} />
-        ))}
-      </div>
-      {ACCOUNT_FIELDS.map((field) => (
-        <FormField key={field.name} id={field.name} {...field} />
-      ))}
-      <button className={styles.submit} type="submit">
-        Crear cuenta
+    />
+  );
+
+  return (
+    <form className={styles.form} onSubmit={submit}>
+      <div className={styles.nameRow}>{NAME_FIELDS.map(renderField)}</div>
+      {ACCOUNT_FIELDS.map(renderField)}
+      {errors.non_field_errors && (
+        <p className={styles.formError} role="alert">
+          {errors.non_field_errors.join(" ")}
+        </p>
+      )}
+      <button
+        className={styles.submit}
+        type="submit"
+        disabled={status === "submitting"}
+      >
+        {status === "submitting" ? "Creando cuenta…" : "Crear cuenta"}
       </button>
     </form>
   );
