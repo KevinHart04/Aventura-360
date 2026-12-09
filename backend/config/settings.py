@@ -42,8 +42,6 @@ SOCIAL_AUTH_GOOGLE_KEY = env("SOCIAL_AUTH_GOOGLE_KEY", default="")
 SOCIAL_AUTH_GOOGLE_SECRET = env("SOCIAL_AUTH_GOOGLE_SECRET", default="")
 SOCIAL_AUTH_FACEBOOK_KEY = env("SOCIAL_AUTH_FACEBOOK_KEY", default="")
 SOCIAL_AUTH_FACEBOOK_SECRET = env("SOCIAL_AUTH_FACEBOOK_SECRET", default="")
-SOCIAL_AUTH_INSTAGRAM_KEY = env("SOCIAL_AUTH_INSTAGRAM_KEY", default="")
-SOCIAL_AUTH_INSTAGRAM_SECRET = env("SOCIAL_AUTH_INSTAGRAM_SECRET", default="")
 
 # * Endpoints y scopes OAuth2 por proveedor (para el flujo de login social propio)
 SOCIAL_AUTH_PROVIDERS = {
@@ -58,12 +56,6 @@ SOCIAL_AUTH_PROVIDERS = {
         "token_url": "https://graph.facebook.com/v18.0/oauth/access_token",
         "userinfo_url": "https://graph.facebook.com/me",
         "scope": "email,public_profile",
-    },
-    "instagram": {
-        "auth_url": "https://api.instagram.com/oauth/authorize",
-        "token_url": "https://api.instagram.com/oauth/access_token",
-        "userinfo_url": "https://graph.instagram.com/me",
-        "scope": "user_profile,email",
     },
 }
 
@@ -138,12 +130,6 @@ SOCIAL_AUTH_PROVIDERS = {
         "token_url": "https://graph.facebook.com/v18.0/oauth/access_token",
         "userinfo_url": "https://graph.facebook.com/me",
         "scope": "email,public_profile",
-    },
-    "instagram": {
-        "auth_url": "https://api.instagram.com/oauth/authorize",
-        "token_url": "https://api.instagram.com/oauth/access_token",
-        "userinfo_url": "https://graph.instagram.com/me",
-        "scope": "user_profile,email",
     },
 }
 

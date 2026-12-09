@@ -82,10 +82,6 @@ def _provider_app(provider: str) -> dict[str, str] | None:
             settings.SOCIAL_AUTH_FACEBOOK_KEY,
             settings.SOCIAL_AUTH_FACEBOOK_SECRET,
         ),
-        "instagram": (
-            settings.SOCIAL_AUTH_INSTAGRAM_KEY,
-            settings.SOCIAL_AUTH_INSTAGRAM_SECRET,
-        ),
     }
     credentials = keys.get(provider)
     if not credentials or not credentials[0] or not credentials[1]:
@@ -321,8 +317,6 @@ class SocialAuthCallbackView(APIView):
     def _userinfo_params(self, provider: str) -> dict[str, str]:
         if provider == "facebook":
             return {"fields": "id,email,name"}
-        if provider == "instagram":
-            return {"fields": "id,username,account_type"}
         return {}
 
     @staticmethod

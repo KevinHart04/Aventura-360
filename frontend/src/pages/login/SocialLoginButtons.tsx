@@ -3,7 +3,7 @@ const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000/api";
 import styles from "./SocialLoginButtons.module.css";
 
 interface SocialLoginButtonProps {
-  provider: "google" | "facebook" | "instagram";
+  provider: "google" | "facebook";
   label: string;
   icon: string;
   color: string;
@@ -50,12 +50,6 @@ const PROVIDERS: SocialLoginButtonProps[] = [
     label: "Continuar con Facebook",
     icon: "https://www.facebook.com/favicon.ico",
     color: "#1877F2",
-  },
-  {
-    provider: "instagram",
-    label: "Continuar con Instagram",
-    icon: "https://www.instagram.com/favicon.ico",
-    color: "#E4405F",
   },
 ];
 
