@@ -1,8 +1,33 @@
-from django.contrib.auth import password_validation
+from django.contrib.auth import authenticate, password_validation
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
 from .models import User
+
+
+class LoginSerializer(serializers.Serializer[dict[str, str]]):
+    email = serializers.EmailField(max_length=254)
+    password = serializers.CharField(write_only=True)
+
+    _user: User | None = None
+
+    def validate_email(self, value: str) -> str:
+        return value.lower()
+
+    def validate(self, attrs: dict[str, str]) -> dict[str, str]:
+        request = self.context.get("request")
+        user = authenticate(request, email=attrs["email"], password=attrs["password"])
+        if user is None or not user.is_active:
+            raise serializers.ValidationError("Credenciales inválidas.")
+        self._user = user
+        return attrs
+
+    @property
+    def user(self) -> User:
+        if self._user is None:
+            msg = "Serializer no validado o credenciales inválidas"
+            raise AssertionError(msg)
+        return self._user
 
 
 class UserSerializer(serializers.ModelSerializer[User]):
