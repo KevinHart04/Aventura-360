@@ -40,8 +40,6 @@ MIDDLEWARE = [
 # * Claves y secretos de proveedores sociales por variable de entorno (nunca hardcodeadas)
 SOCIAL_AUTH_GOOGLE_KEY = env("SOCIAL_AUTH_GOOGLE_KEY", default="")
 SOCIAL_AUTH_GOOGLE_SECRET = env("SOCIAL_AUTH_GOOGLE_SECRET", default="")
-SOCIAL_AUTH_FACEBOOK_KEY = env("SOCIAL_AUTH_FACEBOOK_KEY", default="")
-SOCIAL_AUTH_FACEBOOK_SECRET = env("SOCIAL_AUTH_FACEBOOK_SECRET", default="")
 
 # * Endpoints y scopes OAuth2 por proveedor (para el flujo de login social propio)
 SOCIAL_AUTH_PROVIDERS = {
@@ -50,12 +48,6 @@ SOCIAL_AUTH_PROVIDERS = {
         "token_url": "https://oauth2.googleapis.com/token",
         "userinfo_url": "https://www.googleapis.com/oauth2/v2/userinfo",
         "scope": "openid email profile",
-    },
-    "facebook": {
-        "auth_url": "https://www.facebook.com/v18.0/dialog/oauth",
-        "token_url": "https://graph.facebook.com/v18.0/oauth/access_token",
-        "userinfo_url": "https://graph.facebook.com/me",
-        "scope": "email,public_profile",
     },
 }
 
@@ -113,25 +105,6 @@ CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=["http://localho
 
 SESSION_COOKIE_SECURE = env.bool("DJANGO_SECURE_COOKIES", default=not DEBUG)  # ! Solo por HTTPS
 CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
-
-# * URL del frontend para redirecciones después de login social (por variable de entorno)
-FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
-
-# * Endpoints y scopes OAuth2 por proveedor (para el flujo de login social propio)
-SOCIAL_AUTH_PROVIDERS = {
-    "google": {
-        "auth_url": "https://accounts.google.com/o/oauth2/v2/auth",
-        "token_url": "https://oauth2.googleapis.com/token",
-        "userinfo_url": "https://www.googleapis.com/oauth2/v2/userinfo",
-        "scope": "openid email profile",
-    },
-    "facebook": {
-        "auth_url": "https://www.facebook.com/v18.0/dialog/oauth",
-        "token_url": "https://graph.facebook.com/v18.0/oauth/access_token",
-        "userinfo_url": "https://graph.facebook.com/me",
-        "scope": "email,public_profile",
-    },
-}
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],

@@ -78,10 +78,6 @@ def _provider_app(provider: str) -> dict[str, str] | None:
     """Devuelve client_id y secret del proveedor desde variables de entorno."""
     keys = {
         "google": (settings.SOCIAL_AUTH_GOOGLE_KEY, settings.SOCIAL_AUTH_GOOGLE_SECRET),
-        "facebook": (
-            settings.SOCIAL_AUTH_FACEBOOK_KEY,
-            settings.SOCIAL_AUTH_FACEBOOK_SECRET,
-        ),
     }
     credentials = keys.get(provider)
     if not credentials or not credentials[0] or not credentials[1]:
@@ -315,8 +311,6 @@ class SocialAuthCallbackView(APIView):
         return _frontend_redirect("/login", "social=success")
 
     def _userinfo_params(self, provider: str) -> dict[str, str]:
-        if provider == "facebook":
-            return {"fields": "id,email,name"}
         return {}
 
     @staticmethod
