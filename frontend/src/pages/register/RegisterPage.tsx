@@ -34,8 +34,8 @@ export function RegisterPage() {
           <p className={styles.subtitle}>
             Creá tu cuenta para gestionar pedidos y guardar tus favoritos.
           </p>
-          <SocialLoginButtons />
           <RegisterForm />
+          <SocialLoginButtons />
           <p className={styles.loginPrompt}>
             ¿Ya tenés una cuenta?{" "}
             <a className={styles.loginLink} href="/login">

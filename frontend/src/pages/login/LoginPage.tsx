@@ -34,8 +34,8 @@ export function LoginPage() {
           <p className={styles.subtitle}>
             Ingresá tu correo y contraseña para acceder a tu cuenta.
           </p>
-          <SocialLoginButtons />
           <LoginForm />
+          <SocialLoginButtons />
           <p className={styles.registerPrompt}>
             ¿No tenés una cuenta?{" "}
             <a className={styles.registerLink} href="/registro">
