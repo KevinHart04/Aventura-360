@@ -2,6 +2,7 @@ import heroImage from "../../assets/aventura360-hero.png";
 import logoImage from "../../assets/aventura360-logo.png";
 import arrowIcon from "../../assets/icon-arrow-left.svg";
 import { LoginForm } from "./LoginForm";
+import { SocialLoginButtons } from "./SocialLoginButtons";
 import styles from "./LoginPage.module.css";
 
 export function LoginPage() {
@@ -33,6 +34,7 @@ export function LoginPage() {
           <p className={styles.subtitle}>
             Ingresá tu correo y contraseña para acceder a tu cuenta.
           </p>
+          <SocialLoginButtons />
           <LoginForm />
           <p className={styles.registerPrompt}>
             ¿No tenés una cuenta?{" "}

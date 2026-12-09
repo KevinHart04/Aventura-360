@@ -2,6 +2,7 @@ import heroImage from "../../assets/aventura360-hero.png";
 import logoImage from "../../assets/aventura360-logo.png";
 import arrowIcon from "../../assets/icon-arrow-left.svg";
 import { RegisterForm } from "./RegisterForm";
+import { SocialLoginButtons } from "../login/SocialLoginButtons";
 import styles from "./RegisterPage.module.css";
 
 export function RegisterPage() {
@@ -33,6 +34,7 @@ export function RegisterPage() {
           <p className={styles.subtitle}>
             Creá tu cuenta para gestionar pedidos y guardar tus favoritos.
           </p>
+          <SocialLoginButtons />
           <RegisterForm />
           <p className={styles.loginPrompt}>
             ¿Ya tenés una cuenta?{" "}
