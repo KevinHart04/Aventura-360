@@ -10,8 +10,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import User
-from .serializers import RegisterSerializer, UserSerializer
-from .throttling import RegisterRateThrottle
+from .serializers import LoginSerializer, RegisterSerializer, UserSerializer
+from .throttling import LoginRateThrottle, RegisterRateThrottle
 
 
 @method_decorator(ensure_csrf_cookie, name="dispatch")
@@ -33,6 +33,19 @@ class RegisterView(APIView):
         user = serializer.save()
         login(request._request, user)  # * Inicia la sesión: queda logueado
         return Response(UserSerializer(user).data, status=status.HTTP_201_CREATED)
+
+
+@method_decorator(csrf_protect, name="dispatch")  # ! Sin el token CSRF, se rechaza
+class LoginView(APIView):
+    permission_classes = (AllowAny,)  # ? Público: quien inicia sesión todavía no tiene sesión
+    throttle_classes = (LoginRateThrottle,)  # ! Máximo de intentos de login por minuto desde una IP
+
+    def post(self, request: Request) -> Response:
+        serializer = LoginSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        user = serializer.user
+        login(request._request, user)  # * Crea la sesión de Django y establece la cookie
+        return Response(UserSerializer(user).data, status=status.HTTP_200_OK)
 
 
 class MeView(APIView):
