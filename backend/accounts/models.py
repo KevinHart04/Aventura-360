@@ -49,3 +49,33 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self) -> str:
         return self.email
+
+
+class SocialAccount(models.Model):
+    """Vincula un usuario local con una cuenta de proveedor externo."""
+
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="social_accounts",
+        verbose_name="usuario",
+    )
+    proveedor = models.CharField("proveedor", max_length=50)  # google, facebook, instagram
+    provider_id = models.CharField(
+        "ID del proveedor", max_length=255
+    )  # ID único del proveedor externo
+    email = models.EmailField("email")  # Email verificado por el proveedor
+    creado_en = models.DateTimeField("fecha de vinculación", default=timezone.now)
+
+    class Meta:
+        verbose_name = "cuenta social"
+        verbose_name_plural = "cuentas sociales"
+        constraints = (
+            models.UniqueConstraint(
+                fields=["proveedor", "provider_id"],
+                name="unique_social_account_per_provider",
+            ),
+        )
+
+    def __str__(self) -> str:
+        return f"{self.proveedor}:{self.provider_id} -> {self.usuario.email}"

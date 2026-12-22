@@ -24,6 +24,19 @@ export type RegisterErrors = Partial<
 export type RegisterResult =
   { ok: true } | { ok: false; errors: RegisterErrors };
 
+export interface LoginPayload {
+  email: string;
+  password: string;
+}
+
+export type LoginField = keyof LoginPayload;
+
+export type LoginErrors = Partial<
+  Record<LoginField | "non_field_errors", string[]>
+>;
+
+export type LoginResult = { ok: true } | { ok: false; errors: LoginErrors };
+
 const NETWORK_ERROR: RegisterErrors = {
   non_field_errors: ["No pudimos conectar con el servidor. Probá de nuevo."],
 };
@@ -84,6 +97,48 @@ export async function registerAccount(
     }
     const body: unknown = await response.json().catch(() => null);
     return { ok: false, errors: parseErrors(body) };
+  } catch {
+    return { ok: false, errors: NETWORK_ERROR };
+  }
+}
+
+const LOGIN_ERROR_KEYS = ["email", "password", "non_field_errors"] as const;
+
+function parseLoginErrors(body: unknown): LoginErrors {
+  const errors: LoginErrors = {};
+  if (!isRecord(body)) {
+    return { non_field_errors: ["No se pudo iniciar sesión."] };
+  }
+  for (const key of LOGIN_ERROR_KEYS) {
+    const value = body[key];
+    if (isStringArray(value)) {
+      errors[key] = value;
+    }
+  }
+  return Object.keys(errors).length > 0
+    ? errors
+    : { non_field_errors: ["No se pudo iniciar sesión."] };
+}
+
+export async function loginAccount(
+  payload: LoginPayload,
+): Promise<LoginResult> {
+  try {
+    const csrfToken = await fetchCsrfToken();
+    const response = await fetch(`${API_URL}/auth/login/`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": csrfToken,
+      },
+      body: JSON.stringify(payload),
+    });
+    if (response.ok) {
+      return { ok: true };
+    }
+    const body: unknown = await response.json().catch(() => null);
+    return { ok: false, errors: parseLoginErrors(body) };
   } catch {
     return { ok: false, errors: NETWORK_ERROR };
   }

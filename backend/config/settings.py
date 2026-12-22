@@ -37,6 +37,23 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+# * Claves y secretos de proveedores sociales por variable de entorno (nunca hardcodeadas)
+SOCIAL_AUTH_GOOGLE_KEY = env("SOCIAL_AUTH_GOOGLE_KEY", default="")
+SOCIAL_AUTH_GOOGLE_SECRET = env("SOCIAL_AUTH_GOOGLE_SECRET", default="")
+
+# * Endpoints y scopes OAuth2 por proveedor (para el flujo de login social propio)
+SOCIAL_AUTH_PROVIDERS = {
+    "google": {
+        "auth_url": "https://accounts.google.com/o/oauth2/v2/auth",
+        "token_url": "https://oauth2.googleapis.com/token",
+        "userinfo_url": "https://www.googleapis.com/oauth2/v2/userinfo",
+        "scope": "openid email profile",
+    },
+}
+
+# * URL del frontend para redirecciones después de login social (por variable de entorno)
+FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
+
 ROOT_URLCONF = "config.urls"
 
 TEMPLATES = [
@@ -93,5 +110,8 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
-    "DEFAULT_THROTTLE_RATES": {"register": env("REGISTER_THROTTLE_RATE", default="10/hour")},
+    "DEFAULT_THROTTLE_RATES": {
+        "register": env("REGISTER_THROTTLE_RATE", default="10/hour"),
+        "login": env("LOGIN_THROTTLE_RATE", default="5/minute"),
+    },
 }
