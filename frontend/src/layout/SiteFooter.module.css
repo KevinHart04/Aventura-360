@@ -1,0 +1,73 @@
+.footer {
+  box-sizing: border-box;
+  height: 350px;
+  padding: 64px 32px 32px;
+  color: #2c3539;
+  background: url("../assets/footer-mountains.jpg") center / 100% 100%;
+  border-top: 1px solid rgba(44, 53, 57, 0.1);
+}
+
+.content {
+  width: 1216px;
+  margin: 0 auto;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, 268px);
+  gap: 48px;
+  height: 140px;
+}
+
+.brand {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.text {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 22.75px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.links {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin: 16px 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+  list-style: none;
+}
+
+.link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 2px solid #2c3539;
+  outline-offset: 4px;
+}
+
+.legal {
+  margin-top: 64px;
+  padding-top: 15px;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  border-top: 1px solid rgba(44, 53, 57, 0.1);
+}

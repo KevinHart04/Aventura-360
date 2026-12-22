@@ -37,3 +37,15 @@ test("muestra el inicio en cualquier otra ruta", () => {
     screen.getByRole("heading", { name: /Equipate para/ }),
   ).toBeInTheDocument();
 });
+
+test.each(["/", "/catalogo"])("%s tiene menú y pie de página", (path) => {
+  vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => undefined)));
+  window.history.pushState({}, "", path);
+
+  render(<Router />);
+
+  expect(
+    screen.getByRole("link", { name: "Aventura 360, ir al inicio" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+});

@@ -1,3 +1,4 @@
+import { SiteLayout } from "./layout/SiteLayout";
 import { CatalogPage } from "./pages/catalog/CatalogPage";
 import { HomePage } from "./pages/home/HomePage";
 import { LoginPage } from "./pages/login/LoginPage";
@@ -11,7 +12,15 @@ export function Router() {
     return <LoginPage />;
   }
   if (window.location.pathname === "/catalogo") {
-    return <CatalogPage />;
+    return (
+      <SiteLayout>
+        <CatalogPage />
+      </SiteLayout>
+    );
   }
-  return <HomePage />;
+  return (
+    <SiteLayout overPhoto>
+      <HomePage />
+    </SiteLayout>
+  );
 }

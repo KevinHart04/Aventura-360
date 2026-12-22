@@ -1,6 +1,6 @@
 .page {
   box-sizing: border-box;
-  min-height: 100svh;
+  min-height: calc(100svh - 80px);
   padding: 48px 32px;
   background:
     radial-gradient(
