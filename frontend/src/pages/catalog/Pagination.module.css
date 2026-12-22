@@ -1,0 +1,49 @@
+.pagination {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding-top: 48px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.link,
+.ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.link {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  font-weight: 600;
+  color: #273528;
+  text-decoration: none;
+}
+
+.link:hover {
+  background: #f1eee6;
+}
+
+.link:focus-visible {
+  outline: 2px solid #273528;
+  outline-offset: 2px;
+}
+
+.link[aria-current="page"] {
+  background: #d36135;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+  font-weight: 700;
+  color: #fff;
+}
+
+.ellipsis {
+  font-weight: 700;
+  color: rgba(39, 53, 40, 0.4);
+}

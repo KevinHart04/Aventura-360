@@ -1,4 +1,5 @@
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000/api";
+export const API_URL =
+  import.meta.env.VITE_API_URL ?? "http://localhost:8000/api";
 
 export interface RegisterPayload {
   first_name: string;
@@ -41,7 +42,7 @@ const NETWORK_ERROR: RegisterErrors = {
   non_field_errors: ["No pudimos conectar con el servidor. Probá de nuevo."],
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 

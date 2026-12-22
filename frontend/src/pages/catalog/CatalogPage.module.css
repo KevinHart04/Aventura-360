@@ -1,0 +1,51 @@
+.page {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: 48px 32px;
+  background:
+    radial-gradient(
+      at top left,
+      rgba(211, 97, 53, 0.05),
+      rgba(211, 97, 53, 0) 50%
+    ),
+    #fdfbf7;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: normal;
+  color: #273528;
+}
+
+.content {
+  width: 904px;
+  margin: 0 auto;
+}
+
+.hiddenTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.summary {
+  padding: 9px 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: rgba(39, 53, 40, 0.6);
+}
+
+.range {
+  color: #273528;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 280px);
+  gap: 32px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}

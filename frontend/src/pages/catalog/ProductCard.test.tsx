@@ -1,0 +1,32 @@
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, expect, test } from "vitest";
+
+import type { Product } from "../../api/catalog";
+import { ProductCard } from "./ProductCard";
+
+const PRODUCT: Product = {
+  id: 1,
+  name: "Carpa Cumbre 2P",
+  brand: "Shelter Pro",
+  price: "280000.00",
+  availability: "in_stock",
+};
+
+afterEach(cleanup);
+
+test("muestra la imagen, el nombre, la marca y el precio", () => {
+  const { container } = render(<ProductCard product={PRODUCT} />);
+
+  expect(
+    screen.getByRole("heading", { name: "Carpa Cumbre 2P" }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("Shelter Pro")).toBeInTheDocument();
+  expect(screen.getByText("$ 280.000")).toBeInTheDocument();
+  expect(container.querySelector("img")).toHaveAttribute("src");
+});
+
+test("muestra los centavos solo cuando el precio los tiene", () => {
+  render(<ProductCard product={{ ...PRODUCT, price: "1500.50" }} />);
+
+  expect(screen.getByText("$ 1.500,50")).toBeInTheDocument();
+});
