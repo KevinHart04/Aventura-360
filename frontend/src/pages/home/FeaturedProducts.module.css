@@ -1,0 +1,49 @@
+.section {
+  width: 1216px;
+  margin: 0 auto;
+  padding: 64px 0;
+}
+
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: normal;
+  color: #2c3539;
+}
+
+.text {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(44, 53, 57, 0.6);
+}
+
+.link {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+  color: #d36135;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 280px);
+  gap: 32px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}

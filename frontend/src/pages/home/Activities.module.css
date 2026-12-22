@@ -1,0 +1,64 @@
+.section {
+  width: 1216px;
+  margin: 0 auto;
+  padding: 64px 0;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: normal;
+  color: #2c3539;
+}
+
+.text {
+  width: 672px;
+  margin: 16px auto 40px;
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(44, 53, 57, 0.6);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 286px);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 286px;
+  padding: 24px;
+  text-decoration: none;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  background: #fdfbf7;
+}
+
+.name {
+  margin: 16px 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  color: #2c3539;
+}
+
+.detail {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(44, 53, 57, 0.5);
+}

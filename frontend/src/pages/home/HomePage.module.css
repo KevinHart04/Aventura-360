@@ -1,0 +1,19 @@
+.page {
+  min-height: 100svh;
+  padding-bottom: 48px;
+  background:
+    radial-gradient(
+      at top left,
+      rgba(211, 97, 53, 0.08),
+      rgba(211, 97, 53, 0) 50%
+    ),
+    radial-gradient(
+      at top right,
+      rgba(59, 83, 54, 0.08),
+      rgba(59, 83, 54, 0) 50%
+    ),
+    #f9f6f0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: normal;
+  color: #2c3539;
+}

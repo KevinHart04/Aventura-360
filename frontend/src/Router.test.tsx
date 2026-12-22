@@ -29,11 +29,11 @@ test("muestra el catálogo en /catalogo", () => {
 });
 
 test("muestra el inicio en cualquier otra ruta", () => {
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
+  vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => undefined)));
 
   render(<Router />);
 
   expect(
-    screen.getByRole("heading", { name: "Ecommerce" }),
+    screen.getByRole("heading", { name: /Equipate para/ }),
   ).toBeInTheDocument();
 });
