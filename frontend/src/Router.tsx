@@ -1,4 +1,5 @@
 import App from "./App";
+import { CatalogPage } from "./pages/catalog/CatalogPage";
 import { LoginPage } from "./pages/login/LoginPage";
 import { RegisterPage } from "./pages/register/RegisterPage";
 
@@ -8,6 +9,9 @@ export function Router() {
   }
   if (window.location.pathname === "/login") {
     return <LoginPage />;
+  }
+  if (window.location.pathname === "/catalogo") {
+    return <CatalogPage />;
   }
   return <App />;
 }

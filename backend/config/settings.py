@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "core",
     "accounts",
+    "catalog",
 ]
 
 AUTH_USER_MODEL = "accounts.User"  # ! Nuestro usuario. Cambiarlo más adelante es muy difícil

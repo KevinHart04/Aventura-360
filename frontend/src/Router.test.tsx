@@ -19,6 +19,15 @@ test("muestra la página de registro en /registro", () => {
   ).toBeInTheDocument();
 });
 
+test("muestra el catálogo en /catalogo", () => {
+  vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => undefined)));
+  window.history.pushState({}, "", "/catalogo");
+
+  render(<Router />);
+
+  expect(screen.getByRole("heading", { name: "Catálogo" })).toBeInTheDocument();
+});
+
 test("muestra el inicio en cualquier otra ruta", () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
 
