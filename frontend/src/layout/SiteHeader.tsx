@@ -23,10 +23,9 @@ export function SiteHeader({ overPhoto }: SiteHeaderProps) {
           >
             Catálogo
           </a>
-          {/* TODO HU-09: cambiar por un enlace a las ofertas */}
-          <ComingSoon name="Ofertas">
-            <span className={styles.link}>Ofertas</span>
-          </ComingSoon>
+          <a className={styles.offers} href="/#ofertas">
+            Ofertas
+          </a>
         </nav>
         <div className={styles.actions}>
           {/* TODO HU-05: abrir la búsqueda */}
@@ -37,9 +36,12 @@ export function SiteHeader({ overPhoto }: SiteHeaderProps) {
             <span className={styles.user} />
             <span className={styles.hidden}>Iniciar sesión</span>
           </a>
-          {/* TODO HU-10: abrir el carrito y mostrar cuántos productos tiene */}
+          {/* TODO HU-10: abrir el carrito; el 2 es el del diseño, va la cantidad real */}
           <ComingSoon name="Carrito">
             <span className={styles.cart} />
+            <span className={styles.amount} aria-hidden="true">
+              2
+            </span>
           </ComingSoon>
         </div>
       </div>

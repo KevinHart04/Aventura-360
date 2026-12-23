@@ -6,7 +6,7 @@
 .overPhoto {
   composes: header;
   position: absolute;
-  inset: 0 0 auto;
+  inset: 32px 0 auto;
   z-index: 1;
   color: #fff;
   background: none;
@@ -58,12 +58,24 @@
   color: inherit;
 }
 
-.links > .link {
+.links > .link:not(.offers) {
   min-width: 104px;
   padding: 14px 0;
 }
 
-.links > .link:hover,
+.offers {
+  composes: link;
+  min-width: 61.5px;
+  padding: 14px 0;
+  color: #d36135;
+}
+
+.offers:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.links > .link:not(.offers):hover,
 .account:hover {
   color: #d36135;
 }
@@ -104,6 +116,22 @@
 .cart {
   composes: icon;
   mask-image: url("../assets/icon-cart.svg");
+}
+
+.amount {
+  position: absolute;
+  top: -6px;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-align: center;
+  color: #fff;
+  background: #d36135;
+  border-radius: 50%;
 }
 
 .home:focus-visible,

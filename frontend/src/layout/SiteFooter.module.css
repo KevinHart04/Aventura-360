@@ -1,6 +1,6 @@
 .footer {
   box-sizing: border-box;
-  height: 350px;
+  height: 350.25px;
   padding: 64px 32px 32px;
   color: #2c3539;
   background: url("../assets/footer-mountains.jpg") center / 100% 100%;
@@ -8,15 +8,16 @@
 }
 
 .content {
-  width: 1216px;
+  /* * 1280 como en el diseño, sin tocar los bordes en pantallas chicas */
+  max-width: 1280px;
   margin: 0 auto;
 }
 
 .columns {
   display: grid;
-  grid-template-columns: repeat(4, 268px);
+  grid-template-columns: repeat(4, 1fr);
   gap: 48px;
-  height: 140px;
+  height: 140.25px;
 }
 
 .brand {
@@ -30,6 +31,7 @@
   margin-top: 16px;
   font-size: 14px;
   line-height: 22.75px;
+  color: rgba(44, 53, 57, 0.6);
 }
 
 .title {
@@ -40,13 +42,19 @@
 
 .links {
   display: grid;
-  gap: 12px;
+  gap: 16px;
   justify-items: start;
   margin: 16px 0 0;
   padding: 0;
   font-size: 14px;
   line-height: 20px;
   list-style: none;
+  color: rgba(44, 53, 57, 0.6);
+}
+
+.support {
+  composes: links;
+  margin-top: 28px;
 }
 
 .link {
@@ -69,5 +77,6 @@
   font-size: 12px;
   line-height: 16px;
   text-align: center;
+  color: rgba(44, 53, 57, 0.5);
   border-top: 1px solid rgba(44, 53, 57, 0.1);
 }

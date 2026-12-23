@@ -1,7 +1,7 @@
 .section {
   width: 1216px;
   margin: 0 auto;
-  padding: 64px 0;
+  padding: 32px 0 64px;
   text-align: center;
 }
 

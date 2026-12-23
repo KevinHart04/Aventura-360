@@ -39,11 +39,17 @@
   color: #d36135;
 }
 
+/* * Reserva el alto de las tarjetas para que la página no salte al cargar */
+.products {
+  min-height: 492.5px;
+  margin-top: 40px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 280px);
   gap: 32px;
-  margin: 40px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }

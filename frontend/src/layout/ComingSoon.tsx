@@ -7,8 +7,8 @@ interface ComingSoonProps {
   children: ReactNode;
 }
 
-// * Función que está en el diseño pero es de otra historia: se ve atenuada
-// * y avisa "Próximamente" al pasar el mouse o llegar con el teclado
+// * Función que está en el diseño pero es de otra historia: se ve como en el
+// * diseño y avisa "Próximamente" al pasar el mouse o llegar con el teclado
 export function ComingSoon({ name, children }: ComingSoonProps) {
   return (
     <button

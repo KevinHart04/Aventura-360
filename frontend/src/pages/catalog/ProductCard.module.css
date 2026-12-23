@@ -4,13 +4,14 @@
   overflow: hidden;
   border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 16px;
-  background: #fff7e8;
+  background: #fdfbf7;
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   letter-spacing: normal;
   text-align: left;
 }
 
 .imageArea {
+  position: relative;
   box-sizing: border-box;
   aspect-ratio: 4 / 5;
   padding: 24px;
@@ -25,7 +26,27 @@
 }
 
 .info {
+  position: relative;
   padding: 24px;
+}
+
+.sage {
+  composes: info;
+  background: rgba(87, 108, 82, 0.28);
+}
+
+.cream {
+  composes: info;
+  background: #fff7e8;
+}
+
+.sand {
+  composes: info;
+  background: #eee8d8;
+}
+
+.white {
+  composes: info;
 }
 
 .brand {

@@ -1,7 +1,7 @@
 .hero {
   box-sizing: border-box;
-  height: 781px;
-  padding-top: 228px;
+  height: 781.15px;
+  padding-top: 228.57px;
   background:
     linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 80px),
     linear-gradient(to top, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 50%),

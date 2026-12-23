@@ -1,6 +1,8 @@
 import type { Product } from "../../api/catalog";
 import placeholderImage from "../../assets/product-placeholder.svg";
+import { FavoriteButton } from "./FavoriteButton";
 import styles from "./ProductCard.module.css";
+import { ProductTag } from "./ProductTag";
 
 const PRICE_FORMAT = new Intl.NumberFormat("es-AR", {
   style: "currency",
@@ -8,17 +10,32 @@ const PRICE_FORMAT = new Intl.NumberFormat("es-AR", {
   trailingZeroDisplay: "stripIfInteger",
 });
 
-interface ProductCardProps {
-  product: Product;
+// * Detalles del diseño que solo llevan los destacados del inicio
+export interface CardLook {
+  tone: "sage" | "cream" | "sand" | "white";
+  tag?: { text: string; color: "green" | "orange" };
+  highlighted?: boolean;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+interface ProductCardProps {
+  product: Product;
+  look?: CardLook | undefined;
+}
+
+export function ProductCard({ product, look }: ProductCardProps) {
   return (
     <article className={styles.card}>
       <div className={styles.imageArea}>
         <img className={styles.image} src={placeholderImage} alt="" />
+        {look?.tag ? <ProductTag {...look.tag} /> : null}
       </div>
-      <div className={styles.info}>
+      <div className={styles[look?.tone ?? "cream"]}>
+        {look ? (
+          <FavoriteButton
+            productName={product.name}
+            highlighted={look.highlighted ?? false}
+          />
+        ) : null}
         <p className={styles.brand}>{product.brand}</p>
         <h2 className={styles.name}>{product.name}</h2>
         <p className={styles.price}>

@@ -21,6 +21,10 @@ function renderHome(amount: number) {
   render(<HomePage />);
 }
 
+function featured() {
+  return within(screen.getByRole("region", { name: "Selección Destacada" }));
+}
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -36,7 +40,7 @@ test("la portada lleva al catálogo", async () => {
     "href",
     "/catalogo",
   );
-  expect(await screen.findByRole("article")).toBeInTheDocument();
+  expect(await featured().findByRole("article")).toBeInTheDocument();
 });
 
 test("muestra las cuatro actividades", async () => {
@@ -50,18 +54,54 @@ test("muestra las cuatro actividades", async () => {
       .getAllByRole("heading", { level: 3 })
       .map((heading) => heading.textContent),
   ).toEqual(["Camping", "Trekking", "Senderismo", "Alpinismo"]);
-  expect(await screen.findByRole("article")).toBeInTheDocument();
+  expect(await featured().findByRole("article")).toBeInTheDocument();
 });
 
 test("destaca solo los primeros cuatro productos", async () => {
   renderHome(9);
 
-  const cards = await screen.findAllByRole("article");
+  const cards = await featured().findAllByRole("article");
   expect(cards).toHaveLength(4);
   expect(cards[3]).toHaveTextContent("Producto 4");
   expect(
     screen.getByRole("link", { name: "Ver todo el catálogo" }),
   ).toHaveAttribute("href", "/catalogo");
+});
+
+test("cada destacado lleva los detalles de su lugar en el diseño", async () => {
+  renderHome(4);
+
+  const cards = await featured().findAllByRole("article");
+  expect(
+    cards.map((card) => within(card).queryByText(/Nuevo|Más vendido/)),
+  ).toEqual([
+    screen.getByText("Nuevo"),
+    null,
+    screen.getByText("Más vendido"),
+    null,
+  ]);
+  expect(
+    screen.getByRole("button", {
+      name: "Guardar Producto 1 en favoritos (próximamente)",
+    }),
+  ).toHaveAttribute("aria-disabled", "true");
+});
+
+test("muestra las ofertas con el precio anterior y el rebajado", async () => {
+  renderHome(1);
+
+  const offers = screen.getByRole("region", {
+    name: "¡No te pierdas estas ofertas!",
+  });
+  // * El menú y el pie llegan hasta acá con /#ofertas
+  expect(offers.querySelector("#ofertas")).toBeInTheDocument();
+  const [first, ...others] = within(offers).getAllByRole("article");
+  expect(others).toHaveLength(1);
+  expect(first).toHaveTextContent("Olight Seeker 2 Pro");
+  expect(first).toHaveTextContent("10% off");
+  expect(first).toHaveTextContent("Antes $ 210.000");
+  expect(first).toHaveTextContent("Ahora $189.000");
+  expect(await featured().findByRole("article")).toBeInTheDocument();
 });
 
 test("avisa si todavía no hay productos", async () => {

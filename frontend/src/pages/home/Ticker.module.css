@@ -10,9 +10,6 @@
 .messages {
   display: flex;
   flex-shrink: 0;
-  justify-content: space-around;
-  box-sizing: border-box;
-  min-width: 100%;
   margin: 0;
   padding: 12px 0;
   font-size: 14px;
@@ -23,11 +20,35 @@
   white-space: nowrap;
   list-style: none;
   color: #fff;
-  animation: slide 16s linear infinite;
+  animation: slide 20s linear infinite;
+}
+
+/* * Los anchos son los del diseño, no los del texto */
+.messages li {
+  position: relative;
+  box-sizing: border-box;
+  width: 372.83px;
+  margin: 0 81.3px 0 24px;
+}
+
+.messages li:nth-child(2),
+.messages li:nth-child(6) {
+  width: 298.2px;
+}
+
+.messages li:nth-child(3) {
+  width: 349.85px;
+}
+
+.messages li:nth-child(4) {
+  width: 336.2px;
+  padding-left: 77px;
 }
 
 .messages li::after {
-  margin: 0 48px;
+  position: absolute;
+  left: calc(100% + 48px);
+  font-size: 12px;
   color: rgba(255, 255, 255, 0.5);
   content: "•";
 }

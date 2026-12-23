@@ -6,11 +6,14 @@ const MESSAGES = [
   "Ofertas especiales en carpas",
   "Hasta 30% OFF en Botas de Trekking",
   "Envíos a todo el país",
+  "Nuevas linternas LED de alta potencia",
   "🎁 12 Cuotas sin interés con Visa",
 ];
 
 export function Ticker() {
-  const items = MESSAGES.map((message) => <li key={message}>{message}</li>);
+  const items = MESSAGES.map((message, position) => (
+    <li key={`${String(position)}-${message}`}>{message}</li>
+  ));
 
   return (
     <div className={styles.ticker}>

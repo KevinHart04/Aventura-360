@@ -21,7 +21,7 @@ afterEach(() => {
   window.history.pushState({}, "", "/");
 });
 
-test("el menú lleva al inicio, al catálogo y a la cuenta", () => {
+test("el menú lleva al inicio, al catálogo, a las ofertas y a la cuenta", () => {
   const { header } = renderLayout("/catalogo");
 
   expect(
@@ -30,6 +30,10 @@ test("el menú lleva al inicio, al catálogo y a la cuenta", () => {
   expect(header.getByRole("link", { name: "Catálogo" })).toHaveAttribute(
     "href",
     "/catalogo",
+  );
+  expect(header.getByRole("link", { name: "Ofertas" })).toHaveAttribute(
+    "href",
+    "/#ofertas",
   );
   expect(header.getByRole("link", { name: "Iniciar sesión" })).toHaveAttribute(
     "href",
@@ -52,7 +56,7 @@ test("el menú marca el catálogo solo cuando estás ahí", () => {
   ).not.toHaveAttribute("aria-current");
 });
 
-test.each(["Ofertas", "Buscar", "Carrito"])(
+test.each(["Buscar", "Carrito"])(
   "%s avisa que llega próximamente y no lleva a ningún lado",
   (name) => {
     const { header } = renderLayout("/");
@@ -64,17 +68,17 @@ test.each(["Ofertas", "Buscar", "Carrito"])(
   },
 );
 
-test("el pie solo enlaza a páginas que existen", () => {
+test("el pie solo enlaza a lo que existe y avisa lo que falta", () => {
   const { footer } = renderLayout("/");
 
   expect(
     footer
       .getAllByRole("link")
       .map((link) => [link.textContent, link.getAttribute("href")]),
-  ).toEqual([
-    ["Inicio", "/"],
-    ["Catálogo", "/catalogo"],
-    ["Iniciar sesión", "/login"],
-    ["Crear cuenta", "/registro"],
-  ]);
+  ).toEqual([["Ofertas Flash", "/#ofertas"]]);
+  for (const name of ["Colecciones", "Novedades", "Contacto"]) {
+    expect(
+      footer.getByRole("button", { name: `${name} (próximamente)` }),
+    ).toHaveAttribute("aria-disabled", "true");
+  }
 });
