@@ -30,3 +30,10 @@ test("muestra los centavos solo cuando el precio los tiene", () => {
 
   expect(screen.getByText("$ 1.500,50")).toBeInTheDocument();
 });
+
+test("sin detalles de destacado no muestra distintivo ni favoritos", () => {
+  render(<ProductCard product={PRODUCT} />);
+
+  expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  expect(screen.queryByText("Nuevo")).not.toBeInTheDocument();
+});

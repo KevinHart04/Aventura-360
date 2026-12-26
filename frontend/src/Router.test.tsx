@@ -29,11 +29,23 @@ test("muestra el catálogo en /catalogo", () => {
 });
 
 test("muestra el inicio en cualquier otra ruta", () => {
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
+  vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => undefined)));
 
   render(<Router />);
 
   expect(
-    screen.getByRole("heading", { name: "Ecommerce" }),
+    screen.getByRole("heading", { name: /Equipate para/ }),
   ).toBeInTheDocument();
+});
+
+test.each(["/", "/catalogo"])("%s tiene menú y pie de página", (path) => {
+  vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => undefined)));
+  window.history.pushState({}, "", path);
+
+  render(<Router />);
+
+  expect(
+    screen.getByRole("link", { name: "Aventura 360, ir al inicio" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("contentinfo")).toBeInTheDocument();
 });

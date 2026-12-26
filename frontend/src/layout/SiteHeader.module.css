@@ -1,0 +1,151 @@
+.header {
+  color: #1a2024;
+  background: #fcfbf8;
+}
+
+.overPhoto {
+  composes: header;
+  position: absolute;
+  inset: 32px 0 auto;
+  z-index: 1;
+  color: #fff;
+  background: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 48px 1fr 100px;
+  gap: 32px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 1280px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.home {
+  width: 200px;
+  height: 34px;
+  color: inherit;
+}
+
+/* * El SVG viene al revés desde Figma, que lo da vuelta al mostrarlo */
+.logo {
+  display: block;
+  height: 34px;
+  background: currentcolor;
+  mask: url("../assets/logo-letters.svg") center / 100% 100% no-repeat;
+  transform: scaleY(-1);
+}
+
+.links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+}
+
+.link {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16.5px;
+  letter-spacing: 1.65px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+}
+
+.links > .link:not(.offers) {
+  min-width: 104px;
+  padding: 14px 0;
+}
+
+.offers {
+  composes: link;
+  min-width: 61.5px;
+  padding: 14px 0;
+  color: #d36135;
+}
+
+.offers:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.links > .link:not(.offers):hover,
+.account:hover {
+  color: #d36135;
+}
+
+.actions {
+  /* * Corre el aviso para que no se salga por la derecha */
+  --notice-shift: -80%;
+
+  display: flex;
+  gap: 20px;
+  justify-content: flex-end;
+}
+
+.account {
+  display: block;
+  color: inherit;
+}
+
+.icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: currentcolor;
+  mask: center / contain no-repeat;
+}
+
+.search {
+  composes: icon;
+  mask-image: url("../assets/icon-search.svg");
+  mask-size: 16.67px;
+}
+
+.user {
+  composes: icon;
+  mask-image: url("../assets/icon-user.svg");
+}
+
+.cart {
+  composes: icon;
+  mask-image: url("../assets/icon-cart.svg");
+}
+
+.amount {
+  position: absolute;
+  top: -6px;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-align: center;
+  color: #fff;
+  background: #d36135;
+  border-radius: 50%;
+}
+
+.home:focus-visible,
+.link:focus-visible,
+.account:focus-visible {
+  outline: 2px solid #d36135;
+  outline-offset: 6px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

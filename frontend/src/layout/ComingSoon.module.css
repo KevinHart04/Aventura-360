@@ -1,0 +1,41 @@
+.button {
+  position: relative;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+  background: none;
+  border: 0;
+}
+
+.content {
+  display: block;
+}
+
+.notice {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 1;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  color: #2c3539;
+  visibility: hidden;
+  background: #fff7e8;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(26, 18, 12, 0.18);
+  transform: translateX(var(--notice-shift, -50%));
+}
+
+.button:hover .notice,
+.button:focus .notice {
+  visibility: visible;
+}
+
+.button:focus-visible {
+  outline: 2px solid #d36135;
+  outline-offset: 6px;
+}
