@@ -1,6 +1,8 @@
+import type { Availability } from "../../api/catalog";
 import placeholderImage from "../../assets/product-placeholder.svg";
 import { FavoriteButton } from "../catalog/FavoriteButton";
 import { ProductTag } from "../catalog/ProductTag";
+import { StockMedal } from "../catalog/StockMedal";
 import styles from "./OfferCard.module.css";
 
 export interface Offer {
@@ -9,6 +11,7 @@ export interface Offer {
   oldPrice: string;
   price: string;
   discount: string;
+  availability: Availability;
 }
 
 interface OfferCardProps {
@@ -16,11 +19,18 @@ interface OfferCardProps {
 }
 
 export function OfferCard({ offer }: OfferCardProps) {
+  const soldOut = offer.availability === "out_of_stock";
+
   return (
     <article className={styles.card}>
       <div className={styles.imageArea}>
-        <img className={styles.image} src={placeholderImage} alt="" />
+        <img
+          className={soldOut ? styles.soldOutImage : styles.image}
+          src={placeholderImage}
+          alt=""
+        />
         <ProductTag text="Oferta" color="blue" />
+        <StockMedal availability={offer.availability} />
       </div>
       <div className={styles.info}>
         <FavoriteButton productName={offer.name} />
@@ -32,7 +42,7 @@ export function OfferCard({ offer }: OfferCardProps) {
             <span className={styles.hidden}>Antes </span>
             {offer.oldPrice}
           </s>
-          <span className={styles.price}>
+          <span className={soldOut ? styles.soldOutPrice : styles.price}>
             <span className={styles.hidden}>Ahora </span>
             {offer.price}
           </span>

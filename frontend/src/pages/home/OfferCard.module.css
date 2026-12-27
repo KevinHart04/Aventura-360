@@ -13,6 +13,10 @@
   composes: image from "../catalog/ProductCard.module.css";
 }
 
+.soldOutImage {
+  composes: soldOutImage from "../catalog/ProductCard.module.css";
+}
+
 .info {
   composes: sage from "../catalog/ProductCard.module.css";
 }
@@ -59,6 +63,10 @@
 
 .price {
   color: #3b5336;
+}
+
+.soldOutPrice {
+  color: #4c5b4f;
 }
 
 .hidden {

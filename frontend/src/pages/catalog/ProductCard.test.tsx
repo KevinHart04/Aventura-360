@@ -37,3 +37,29 @@ test("sin detalles de destacado no muestra distintivo ni favoritos", () => {
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
   expect(screen.queryByText("Nuevo")).not.toBeInTheDocument();
 });
+
+test("avisa cuando queda una sola unidad", () => {
+  render(<ProductCard product={{ ...PRODUCT, availability: "last_unit" }} />);
+
+  expect(screen.getByRole("article")).toHaveTextContent("Queda 1");
+});
+
+test("avisa cuando el producto está agotado y lo sigue mostrando", () => {
+  render(
+    <ProductCard product={{ ...PRODUCT, availability: "out_of_stock" }} />,
+  );
+
+  expect(screen.getByRole("article")).toHaveTextContent("Sin stock");
+  expect(
+    screen.getByRole("heading", { name: "Carpa Cumbre 2P" }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("$ 280.000")).toBeInTheDocument();
+});
+
+test("con stock normal muestra solo los datos del producto", () => {
+  render(<ProductCard product={PRODUCT} />);
+
+  expect(screen.getByRole("article").textContent).toBe(
+    "Shelter ProCarpa Cumbre 2P$\u00a0280.000",
+  );
+});

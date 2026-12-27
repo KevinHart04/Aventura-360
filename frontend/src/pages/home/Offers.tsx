@@ -6,7 +6,7 @@ import { OfferCard } from "./OfferCard";
 import styles from "./Offers.module.css";
 
 // ! Ejemplos del diseño, no son ofertas reales
-// TODO HU-09: traer las ofertas y sus precios del backend
+// TODO HU-09: traer las ofertas, sus precios y su disponibilidad del backend
 const OFFERS: Offer[] = [
   {
     name: "Olight Seeker 2 Pro",
@@ -14,6 +14,7 @@ const OFFERS: Offer[] = [
     oldPrice: "$ 210.000",
     price: "$189.000",
     discount: "10% off",
+    availability: "in_stock",
   },
   {
     name: "Termo Stanley Classic 1.4L",
@@ -21,6 +22,7 @@ const OFFERS: Offer[] = [
     oldPrice: "$ 180.000",
     price: "$135.000",
     discount: "25% off",
+    availability: "in_stock",
   },
 ];
 

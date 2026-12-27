@@ -25,6 +25,11 @@
   object-fit: contain;
 }
 
+.soldOutImage {
+  composes: image;
+  opacity: 0.45;
+}
+
 .info {
   position: relative;
   padding: 24px;
@@ -74,4 +79,14 @@
   font-weight: 700;
   line-height: 28px;
   color: #3b5336;
+}
+
+.soldOutPrice {
+  composes: price;
+  color: #56644f;
+}
+
+/* * Más oscuro sobre el verde, como en las ofertas: el otro ahí se lee menos */
+.sage .soldOutPrice {
+  color: #4c5b4f;
 }
