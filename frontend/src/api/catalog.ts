@@ -4,7 +4,7 @@ export const PAGE_SIZE = 9; // Igual que page_size en el backend
 
 const AVAILABILITIES = ["in_stock", "last_unit", "out_of_stock"] as const;
 
-type Availability = (typeof AVAILABILITIES)[number];
+export type Availability = (typeof AVAILABILITIES)[number];
 
 export interface Product {
   id: number;

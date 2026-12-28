@@ -3,6 +3,7 @@ import placeholderImage from "../../assets/product-placeholder.svg";
 import { FavoriteButton } from "./FavoriteButton";
 import styles from "./ProductCard.module.css";
 import { ProductTag } from "./ProductTag";
+import { StockMedal } from "./StockMedal";
 
 const PRICE_FORMAT = new Intl.NumberFormat("es-AR", {
   style: "currency",
@@ -23,11 +24,19 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, look }: ProductCardProps) {
+  // * Agotado no se oculta: la HU-04 pide que siga visible, solo se atenúa
+  const soldOut = product.availability === "out_of_stock";
+
   return (
     <article className={styles.card}>
       <div className={styles.imageArea}>
-        <img className={styles.image} src={placeholderImage} alt="" />
+        <img
+          className={soldOut ? styles.soldOutImage : styles.image}
+          src={placeholderImage}
+          alt=""
+        />
         {look?.tag ? <ProductTag {...look.tag} /> : null}
+        <StockMedal availability={product.availability} />
       </div>
       <div className={styles[look?.tone ?? "cream"]}>
         {look ? (
@@ -38,7 +47,7 @@ export function ProductCard({ product, look }: ProductCardProps) {
         ) : null}
         <p className={styles.brand}>{product.brand}</p>
         <h2 className={styles.name}>{product.name}</h2>
-        <p className={styles.price}>
+        <p className={soldOut ? styles.soldOutPrice : styles.price}>
           {PRICE_FORMAT.format(Number(product.price))}
         </p>
       </div>
