@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 
 import { registerAccount } from "../../api/auth";
@@ -9,6 +9,8 @@ import type {
 } from "../../api/auth";
 
 type Status = "idle" | "submitting" | "success";
+
+const REDIRECT_DELAY_MS = 2000;
 
 const EMPTY_FORM: RegisterPayload = {
   first_name: "",
@@ -42,6 +44,18 @@ export function useRegisterForm() {
     event.preventDefault();
     void send();
   }
+
+  useEffect(() => {
+    if (status !== "success") {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      window.location.assign("/");
+    }, REDIRECT_DELAY_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [status]);
 
   return { values, errors, status, setField, submit };
 }

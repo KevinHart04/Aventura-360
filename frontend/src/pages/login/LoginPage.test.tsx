@@ -56,7 +56,9 @@ test("tiene los enlaces para volver al inicio y para registrarse", () => {
   );
 });
 
-test("envía los datos con el token CSRF y confirma el inicio de sesión", async () => {
+test("envía los datos con el token CSRF y redirige al inicio al iniciar sesión", async () => {
+  const assign = vi.fn();
+  vi.stubGlobal("location", { assign });
   const fetchMock = vi
     .fn()
     .mockResolvedValueOnce(CSRF_RESPONSE)
@@ -66,9 +68,10 @@ test("envía los datos con el token CSRF y confirma el inicio de sesión", async
 
   fillAndSubmit();
 
-  expect(await screen.findByRole("status")).toHaveTextContent(
-    "Ya iniciaste sesión",
-  );
+  await vi.waitFor(() => {
+    expect(assign).toHaveBeenCalledTimes(1);
+  });
+  expect(assign).toHaveBeenCalledWith("/");
   expect(fetchMock).toHaveBeenLastCalledWith(
     expect.stringMatching(/\/auth\/login\/$/),
     expect.objectContaining({
@@ -84,6 +87,8 @@ test("envía los datos con el token CSRF y confirma el inicio de sesión", async
 });
 
 test("muestra el error de credenciales inválidas que devuelve el backend", async () => {
+  const assign = vi.fn();
+  vi.stubGlobal("location", { assign });
   vi.stubGlobal(
     "fetch",
     vi
@@ -100,6 +105,7 @@ test("muestra el error de credenciales inválidas que devuelve el backend", asyn
   expect(
     await screen.findByText("Credenciales inválidas."),
   ).toBeInTheDocument();
+  expect(assign).not.toHaveBeenCalled();
 });
 
 test("muestra el error de campo específico y marca el input como inválido", async () => {

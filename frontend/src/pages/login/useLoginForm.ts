@@ -4,7 +4,7 @@ import type { SubmitEvent } from "react";
 import { loginAccount } from "../../api/auth";
 import type { LoginErrors, LoginField, LoginPayload } from "../../api/auth";
 
-type Status = "idle" | "submitting" | "success";
+type Status = "idle" | "submitting";
 
 const EMPTY_FORM: LoginPayload = {
   email: "",
@@ -25,7 +25,7 @@ export function useLoginForm() {
     setErrors({});
     const result = await loginAccount(values);
     if (result.ok) {
-      setStatus("success");
+      window.location.assign("/");
       return;
     }
     setErrors(result.errors);

@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
 import { RegisterPage } from "./RegisterPage";
@@ -30,6 +36,7 @@ function fillAndSubmit() {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
@@ -91,7 +98,42 @@ test("envía los datos con el token CSRF y confirma el registro", async () => {
   );
 });
 
+test("muestra la confirmación y redirige al inicio después de 2 segundos", async () => {
+  vi.useFakeTimers();
+  const assign = vi.fn();
+  vi.stubGlobal("location", { assign });
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn()
+      .mockResolvedValueOnce(CSRF_RESPONSE)
+      .mockResolvedValueOnce(jsonResponse(true, { id: 1 })),
+  );
+  render(<RegisterPage />);
+
+  fillAndSubmit();
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  expect(screen.getByRole("status")).toHaveTextContent("Tu cuenta fue creada");
+  expect(assign).not.toHaveBeenCalled();
+
+  act(() => {
+    vi.advanceTimersByTime(1999);
+  });
+  expect(assign).not.toHaveBeenCalled();
+
+  act(() => {
+    vi.advanceTimersByTime(1);
+  });
+  expect(assign).toHaveBeenCalledTimes(1);
+  expect(assign).toHaveBeenCalledWith("/");
+});
+
 test("muestra los errores de cada campo que devuelve el backend", async () => {
+  const assign = vi.fn();
+  vi.stubGlobal("location", { assign });
   vi.stubGlobal(
     "fetch",
     vi
@@ -110,6 +152,7 @@ test("muestra los errores de cada campo que devuelve el backend", async () => {
   expect(
     await screen.findByText("Ya existe una cuenta con este correo."),
   ).toBeInTheDocument();
+  expect(assign).not.toHaveBeenCalled();
   expect(screen.getByLabelText("Correo electrónico")).toHaveAttribute(
     "aria-invalid",
     "true",
