@@ -1,0 +1,70 @@
+.ticker {
+  display: flex;
+  overflow: hidden;
+  background: #d36135;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+.messages {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  list-style: none;
+  color: #fff;
+  animation: slide 20s linear infinite;
+}
+
+/* * Los anchos son los del diseño, no los del texto */
+.messages li {
+  position: relative;
+  box-sizing: border-box;
+  width: 372.83px;
+  margin: 0 81.3px 0 24px;
+}
+
+.messages li:nth-child(2),
+.messages li:nth-child(6) {
+  width: 298.2px;
+}
+
+.messages li:nth-child(3) {
+  width: 349.85px;
+}
+
+.messages li:nth-child(4) {
+  width: 336.2px;
+  padding-left: 77px;
+}
+
+.messages li::after {
+  position: absolute;
+  left: calc(100% + 48px);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  content: "•";
+}
+
+.ticker:hover .messages {
+  animation-play-state: paused;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .messages {
+    animation: none;
+  }
+}

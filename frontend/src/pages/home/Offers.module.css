@@ -1,0 +1,83 @@
+.section {
+  width: 1216px;
+  margin: 0 auto;
+  padding: 121.5px 0 185.5px;
+}
+
+.panel {
+  position: relative;
+  box-sizing: border-box;
+  height: 708px;
+  overflow: hidden;
+  scroll-margin-top: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 32px;
+  background: rgba(59, 83, 54, 0.85);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* * Las dos luces difusas del fondo */
+.panel::before,
+.panel::after {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  border-radius: 50%;
+  filter: blur(64px);
+  content: "";
+}
+
+.panel::before {
+  top: -80px;
+  left: 1038px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.panel::after {
+  top: 64px;
+  left: -80px;
+  background: rgba(211, 97, 53, 0.2);
+}
+
+.title {
+  position: absolute;
+  top: 64px;
+  left: 64px;
+  z-index: 1;
+  margin: 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: normal;
+  color: #f9f6f0;
+}
+
+.cards {
+  position: absolute;
+  top: 139.85px;
+  left: 108px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 280px);
+  gap: 46px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sign {
+  position: absolute;
+  top: -39.15px;
+  left: 796px;
+}
+
+.text {
+  position: absolute;
+  top: 420.6px;
+  left: 815px;
+  width: 328px;
+  font-size: 24px;
+  line-height: 22.75px;
+  color: #dad7d2;
+}

@@ -1,0 +1,21 @@
+.position {
+  /* * Corre el aviso para que no lo corte el borde de la tarjeta */
+  --notice-shift: -80%;
+
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.heart {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: rgba(44, 53, 57, 0.3);
+  mask: url("../../assets/icon-heart.svg") 2.5px 4.17px / 15px 12.8px no-repeat;
+}
+
+.highlighted {
+  composes: heart;
+  background: #d36135;
+}

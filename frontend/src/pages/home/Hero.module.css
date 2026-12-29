@@ -1,0 +1,56 @@
+.hero {
+  box-sizing: border-box;
+  height: 781.15px;
+  padding-top: 228.57px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 80px),
+    linear-gradient(to top, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 50%),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.8),
+      rgba(0, 0, 0, 0.4) 50%,
+      rgba(0, 0, 0, 0)
+    ),
+    url("../../assets/home-hero.jpg") center / cover;
+}
+
+.content {
+  width: 1216px;
+  margin: 0 auto;
+}
+
+.title {
+  width: 672px;
+  margin: 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 88px;
+  font-weight: 800;
+  line-height: 88px;
+  letter-spacing: -2.2px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.text {
+  width: 512px;
+  margin: 24px 0 40px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 20px 40px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  background: #d36135;
+}

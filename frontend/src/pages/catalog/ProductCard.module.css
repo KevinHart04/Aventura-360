@@ -1,0 +1,92 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  background: #fdfbf7;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.imageArea {
+  position: relative;
+  box-sizing: border-box;
+  aspect-ratio: 4 / 5;
+  padding: 24px;
+  background: #fff;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.soldOutImage {
+  composes: image;
+  opacity: 0.45;
+}
+
+.info {
+  position: relative;
+  padding: 24px;
+}
+
+.sage {
+  composes: info;
+  background: rgba(87, 108, 82, 0.28);
+}
+
+.cream {
+  composes: info;
+  background: #fff7e8;
+}
+
+.sand {
+  composes: info;
+  background: #eee8d8;
+}
+
+.white {
+  composes: info;
+}
+
+.brand {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(44, 53, 57, 0.5);
+}
+
+.name {
+  margin: 4px 0 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: normal;
+  color: #2c3539;
+}
+
+.price {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: #3b5336;
+}
+
+.soldOutPrice {
+  composes: price;
+  color: #56644f;
+}
+
+/* * Más oscuro sobre el verde, como en las ofertas: el otro ahí se lee menos */
+.sage .soldOutPrice {
+  color: #4c5b4f;
+}
