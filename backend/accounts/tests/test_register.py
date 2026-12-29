@@ -36,6 +36,7 @@ def test_valid_registration_creates_account_and_starts_session(client: Client) -
         "email": "ana@example.com",
         "first_name": "Ana",
         "last_name": "Gómez",
+        "is_staff": False,
     }
     me = client.get("/api/auth/me/")
     assert me.status_code == 200
