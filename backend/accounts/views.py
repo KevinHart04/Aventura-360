@@ -4,7 +4,7 @@ from typing import cast
 
 import requests
 from django.conf import settings
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from django.http import HttpResponseRedirect
 from django.middleware.csrf import get_token
 from django.shortcuts import redirect
@@ -54,6 +54,14 @@ class LoginView(APIView):
         user = serializer.user
         login(request._request, user)  # * Crea la sesión de Django y establece la cookie
         return Response(UserSerializer(user).data, status=status.HTTP_200_OK)
+
+
+class LogoutView(APIView):
+    permission_classes = (IsAuthenticated,)  # NOTE: DRF ya exige el token CSRF
+
+    def post(self, request: Request) -> Response:
+        logout(request._request)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class MeView(APIView):
