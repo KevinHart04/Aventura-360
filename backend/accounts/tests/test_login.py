@@ -37,6 +37,7 @@ def test_valid_login_creates_session(client: Client) -> None:
         "email": "ana@example.com",
         "first_name": "Ana",
         "last_name": "",
+        "is_staff": False,
     }
 
     me = client.get("/api/auth/me/")
