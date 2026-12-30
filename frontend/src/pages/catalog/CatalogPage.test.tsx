@@ -27,6 +27,10 @@ function renderCatalog(search: string, count: number, amount: number) {
   return fetchMock;
 }
 
+function requestedUrl(fetchMock: ReturnType<typeof vi.fn>): URL {
+  return new URL(fetchMock.mock.calls[0]?.[0] as string);
+}
+
 async function pageNumbers() {
   const nav = await screen.findByRole("navigation", { name: "Páginas" });
   return within(nav)
@@ -55,7 +59,7 @@ test("la última página cuenta solo los productos que tiene", async () => {
   expect(await screen.findByText(/Mostrando/)).toHaveTextContent(
     "Mostrando 46-49 de 49 productos",
   );
-  expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/\?page=6$/));
+  expect(requestedUrl(fetchMock).searchParams.get("page")).toBe("6");
   expect(
     screen.queryByRole("link", { name: "Página siguiente" }),
   ).not.toBeInTheDocument();
@@ -97,7 +101,7 @@ test.each(["?pagina=abc", "?pagina=0", "?pagina=-2", "?pagina=1.5"])(
     const fetchMock = renderCatalog(search, 1, 1);
 
     expect(await screen.findByRole("article")).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/\?page=1$/));
+    expect(requestedUrl(fetchMock).searchParams.get("page")).toBe("1");
   },
 );
 
@@ -110,6 +114,33 @@ test("avisa cuando el catálogo está vacío", async () => {
   expect(screen.queryByText(/Mostrando/)).not.toBeInTheDocument();
 });
 
+test("busca productos y conserva el término al paginar", async () => {
+  const fetchMock = renderCatalog("?q=carpa&pagina=2", 20, 9);
+
+  expect(await screen.findByText(/Mostrando/)).toHaveTextContent(
+    "Mostrando 10-18 de 20 productos",
+  );
+  const url = requestedUrl(fetchMock);
+  expect(url.searchParams.get("page")).toBe("2");
+  expect(url.searchParams.get("q")).toBe("carpa");
+  expect(screen.getByRole("link", { name: "1" })).toHaveAttribute(
+    "href",
+    "?q=carpa&pagina=1",
+  );
+  expect(
+    screen.getByRole("link", { name: "Página siguiente" }),
+  ).toHaveAttribute("href", "?q=carpa&pagina=3");
+});
+
+test("avisa cuando no hay resultados para la búsqueda", async () => {
+  const fetchMock = renderCatalog("?q=kayak", 0, 0);
+
+  expect(
+    await screen.findByText('No encontramos productos para "kayak".'),
+  ).toBeInTheDocument();
+  expect(requestedUrl(fetchMock).searchParams.get("q")).toBe("kayak");
+});
+
 test("avisa mientras carga", () => {
   vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => undefined)));
 
@@ -120,7 +151,7 @@ test("avisa mientras carga", () => {
 
 test("avisa cuando el catálogo no se puede cargar", async () => {
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network")));
-  window.history.pushState({}, "", "/catalogo?pagina=2");
+  window.history.pushState({}, "", "/catalogo?pagina=2&q=carpa");
 
   render(<CatalogPage />);
 
@@ -129,6 +160,6 @@ test("avisa cuando el catálogo no se puede cargar", async () => {
   );
   expect(screen.getByRole("link", { name: "Probá de nuevo" })).toHaveAttribute(
     "href",
-    "/catalogo",
+    "/catalogo?pagina=2&q=carpa",
   );
 });

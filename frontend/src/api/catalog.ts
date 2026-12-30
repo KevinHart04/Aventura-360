@@ -44,10 +44,18 @@ function parseCatalog(body: unknown): CatalogResult {
   return { ok: true, count: body.count, products: body.results };
 }
 
-export async function fetchProducts(page: number): Promise<CatalogResult> {
+export async function fetchProducts(
+  page: number,
+  query = "",
+): Promise<CatalogResult> {
   try {
+    const params = new URLSearchParams({ page: String(page) });
+    const term = query.trim();
+    if (term) {
+      params.set("q", term);
+    }
     const response = await fetch(
-      `${API_URL}/catalog/products/?page=${String(page)}`,
+      `${API_URL}/catalog/products/?${params.toString()}`,
     );
     if (!response.ok) {
       return { ok: false };
