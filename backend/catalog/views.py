@@ -1,3 +1,5 @@
+import unicodedata
+
 from django.db import transaction
 from django.db.models import Q, QuerySet
 from rest_framework import generics, mixins, viewsets
@@ -8,7 +10,7 @@ from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from .models import Product, SearchQueryRecord
+from .models import MAX_SEARCH_TERM_LENGTH, Product, SearchQueryRecord
 from .serializers import AdminProductSerializer, ProductSerializer
 from .validators import PRICE_NEEDED_TO_ENABLE
 
@@ -17,10 +19,19 @@ class CatalogPagination(PageNumberPagination):
     page_size = 9  # * Como el diseño: 3 filas de 3 productos
 
 
-def normalize_search_term(value: str | None) -> str:
-    if value is None:
-        return ""
-    return " ".join(value.split()).lower()[:200]
+def normalize_search_term(value: str) -> str:
+    cleaned = "".join(ch for ch in value if unicodedata.category(ch) != "Cc")
+    return " ".join(cleaned.split()).lower()[:MAX_SEARCH_TERM_LENGTH]
+
+
+MIN_PHONE_DIGITS = 7
+
+
+def contains_personal_data(term: str) -> bool:
+    if "@" in term:
+        return True
+    digit_count = sum(character.isdigit() for character in term)
+    return digit_count >= MIN_PHONE_DIGITS
 
 
 class ProductListView(generics.ListAPIView[Product]):
@@ -30,15 +41,17 @@ class ProductListView(generics.ListAPIView[Product]):
 
     def get_queryset(self) -> QuerySet[Product]:
         queryset = Product.objects.filter(is_active=True)  # ! Solo los publicados
-        term = normalize_search_term(self.request.query_params.get("q"))
+        term = normalize_search_term(self.request.query_params.get("q", ""))
         if not term:
             return queryset
         # * Registrar solo búsquedas reales y una vez (página 1), sin datos personales
-        if self.request.query_params.get("page", "1") == "1":
+        if self.request.query_params.get("page", "1") == "1" and not contains_personal_data(term):
             SearchQueryRecord.objects.create(term=term)
-        return queryset.filter(
-            Q(name__icontains=term) | Q(brand__icontains=term) | Q(description__icontains=term)
-        )
+        for word in term.split():
+            queryset = queryset.filter(
+                Q(name__icontains=word) | Q(brand__icontains=word) | Q(description__icontains=word)
+            )
+        return queryset
 
 
 class AdminPagination(PageNumberPagination):

@@ -28,10 +28,10 @@ test("pide la página indicada y devuelve los productos con el total", async () 
   const result = await fetchProducts(2);
 
   expect(result).toEqual({ ok: true, count: 10, products: [PRODUCT] });
-  const url = fetchMock.mock.calls[0]?.[0] as string;
-  expect(url).toContain("/catalog/products/?");
-  expect(url).toContain("page=2");
-  expect(url).not.toContain("q=");
+  const url = new URL(fetchMock.mock.calls[0]?.[0] as string);
+  expect(url.pathname.endsWith("/catalog/products/")).toBe(true);
+  expect(url.searchParams.get("page")).toBe("2");
+  expect(url.searchParams.has("q")).toBe(false);
 });
 
 test("incluye el término de búsqueda cuando se indica", async () => {

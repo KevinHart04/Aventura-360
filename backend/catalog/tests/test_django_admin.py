@@ -126,7 +126,9 @@ def test_published_products_with_price_zero_can_be_listed(superuser_client: Clie
 
 
 @pytest.mark.django_db
-def test_search_records_are_read_only_in_admin(superuser_client: Client) -> None:
+def test_search_records_cannot_be_added_or_edited_but_superuser_can_delete(
+    superuser_client: Client,
+) -> None:
     record = SearchQueryRecord.objects.create(term="carpa")
     base = reverse("admin:catalog_searchqueryrecord_changelist")
     change = reverse("admin:catalog_searchqueryrecord_change", args=[record.pk])
@@ -137,7 +139,8 @@ def test_search_records_are_read_only_in_admin(superuser_client: Client) -> None
     assert superuser_client.get(change).status_code == 200
     assert superuser_client.post(add, {"term": "manual"}).status_code == 403
     assert superuser_client.post(change, {"term": "editado"}).status_code == 403
-    assert superuser_client.post(delete, {"post": "yes"}).status_code == 403
     record.refresh_from_db()
     assert record.term == "carpa"
-    assert SearchQueryRecord.objects.count() == 1
+
+    assert superuser_client.post(delete, {"post": "yes"}).status_code == 302
+    assert SearchQueryRecord.objects.count() == 0

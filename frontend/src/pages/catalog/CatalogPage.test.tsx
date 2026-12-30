@@ -160,6 +160,6 @@ test("avisa cuando el catálogo no se puede cargar", async () => {
   );
   expect(screen.getByRole("link", { name: "Probá de nuevo" })).toHaveAttribute(
     "href",
-    "/catalogo?pagina=2&q=carpa",
+    "/catalogo?q=carpa",
   );
 });

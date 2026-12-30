@@ -10,6 +10,13 @@ interface CatalogContentProps {
   children: (products: Product[], count: number) => ReactNode;
 }
 
+function retryHref(): string {
+  const params = new URLSearchParams(window.location.search);
+  params.delete("pagina");
+  const search = params.toString();
+  return `${window.location.pathname}${search ? `?${search}` : ""}`;
+}
+
 // * Pide los productos y avisa si están cargando, si fallaron o si no hay
 export function CatalogContent({
   page,
@@ -28,10 +35,7 @@ export function CatalogContent({
   if (!result.ok) {
     return (
       <p className={styles.message} role="alert">
-        No pudimos cargar el catálogo.{" "}
-        <a href={`${window.location.pathname}${window.location.search}`}>
-          Probá de nuevo
-        </a>
+        No pudimos cargar el catálogo. <a href={retryHref()}>Probá de nuevo</a>
       </p>
     );
   }

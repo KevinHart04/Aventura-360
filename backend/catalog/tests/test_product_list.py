@@ -142,14 +142,12 @@ def test_search_matches_name_brand_or_description_case_insensitively(
     client: Client, field: str, value: str, query: str
 ) -> None:
     create_product(**{field: value})
-    create_product(name="Linterna", brand="Luz", description="Nada que ver", sku=None)
+    create_product(name="Linterna", brand="Luz", description="Nada que ver")
 
     body = search_products(client, query)
 
     assert body["count"] == 1
-    assert [item["name"] for item in body["results"]] == [
-        value if field == "name" else "Carpa Cumbre 2P"
-    ]
+    assert [item["name"] for item in body["results"]] == ["Carpa Cumbre 2P"]
 
 
 @pytest.mark.django_db
@@ -227,10 +225,62 @@ def test_search_includes_out_of_stock_products_with_availability(client: Client)
 
 
 @pytest.mark.django_db
+def test_search_matches_each_word_separately(client: Client) -> None:
+    create_product(name="Carpa Cumbre 2P", brand="Montagne")
+    create_product(name="Carpa Valle", brand="Montagne")
+
+    body = search_products(client, "cumbre carpa")
+
+    assert [item["name"] for item in body["results"]] == ["Carpa Cumbre 2P"]
+
+
+@pytest.mark.django_db
+def test_search_matches_words_across_different_fields(client: Client) -> None:
+    create_product(name="Carpa Cumbre 2P", brand="Montagne")
+    create_product(name="Carpa Valle", brand="Shelter Pro")
+
+    body = search_products(client, "carpa montagne")
+
+    assert [item["name"] for item in body["results"]] == ["Carpa Cumbre 2P"]
+
+
+@pytest.mark.django_db
+def test_search_with_null_character_is_handled_safely(client: Client) -> None:
+    create_product(name="Carpa Cumbre 2P")
+
+    first_page = search_products(client, "carpa\x00", page=1)
+    second_page = client.get(URL, {"q": "carpa\x00", "page": "2"})
+
+    assert [item["name"] for item in first_page["results"]] == ["Carpa Cumbre 2P"]
+    assert second_page.status_code == 404
+    assert list(SearchQueryRecord.objects.values_list("term", flat=True)) == ["carpa"]
+
+
+@pytest.mark.django_db
+def test_search_normalizes_control_characters(client: Client) -> None:
+    create_product(name="Carpa Cumbre 2P")
+
+    body = search_products(client, "carpa\x00\x07\n\t cumbre", page=1)
+
+    assert [item["name"] for item in body["results"]] == ["Carpa Cumbre 2P"]
+    assert list(SearchQueryRecord.objects.values_list("term", flat=True)) == ["carpa cumbre"]
+
+
+@pytest.mark.django_db
 def test_search_does_not_record_blank_term(client: Client) -> None:
     create_product(name="Carpa Cumbre 2P")
 
     search_products(client, "   ", page=1)
+
+    assert SearchQueryRecord.objects.count() == 0
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("query", ["usuario@example.com", "351 555-1234"])
+def test_search_does_not_record_personal_data(client: Client, query: str) -> None:
+    create_product(name="Carpa Cumbre 2P")
+
+    search_products(client, query, page=1)
 
     assert SearchQueryRecord.objects.count() == 0
 

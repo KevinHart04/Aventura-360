@@ -10,8 +10,10 @@ from .models import Product, SearchQueryRecord
 
 if TYPE_CHECKING:  # ? Truco para mypy: el [Product] solo existe al revisar tipos
     ProductModelAdmin = admin.ModelAdmin[Product]
+    SearchQueryRecordModelAdmin = admin.ModelAdmin[SearchQueryRecord]
 else:
     ProductModelAdmin = admin.ModelAdmin
+    SearchQueryRecordModelAdmin = admin.ModelAdmin
 
 
 @admin.register(Product)
@@ -58,17 +60,10 @@ class ProductAdmin(ProductModelAdmin):
         return False  # ! Eliminar dejaría libre un SKU, y no se reutilizan
 
 
-if TYPE_CHECKING:
-    SearchQueryRecordModelAdmin = admin.ModelAdmin[SearchQueryRecord]
-else:
-    SearchQueryRecordModelAdmin = admin.ModelAdmin
-
-
 @admin.register(SearchQueryRecord)
 class SearchQueryRecordAdmin(SearchQueryRecordModelAdmin):
     list_display = ("term", "searched_at")
     search_fields = ("term",)
-    ordering = ("-searched_at",)
     readonly_fields = ("term", "searched_at")
 
     def has_add_permission(self, _request: HttpRequest) -> bool:
@@ -80,6 +75,6 @@ class SearchQueryRecordAdmin(SearchQueryRecordModelAdmin):
         return False
 
     def has_delete_permission(
-        self, _request: HttpRequest, _obj: SearchQueryRecord | None = None
+        self, request: HttpRequest, _obj: SearchQueryRecord | None = None
     ) -> bool:
-        return False
+        return request.user.is_superuser
