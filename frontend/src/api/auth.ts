@@ -144,3 +144,134 @@ export async function loginAccount(
     return { ok: false, errors: NETWORK_ERROR };
   }
 }
+
+export interface PasswordResetRequestPayload {
+  email: string;
+}
+
+export type PasswordResetRequestErrors = Partial<
+  Record<"email" | "non_field_errors", string[]>
+>;
+
+export type PasswordResetRequestResult =
+  { ok: true } | { ok: false; errors: PasswordResetRequestErrors };
+
+export interface PasswordResetConfirmPayload {
+  token: string;
+  password: string;
+  password_confirm: string;
+}
+
+export type PasswordResetConfirmErrors = Partial<
+  Record<
+    "token" | "password" | "password_confirm" | "non_field_errors",
+    string[]
+  >
+>;
+
+export type PasswordResetConfirmResult =
+  { ok: true } | { ok: false; errors: PasswordResetConfirmErrors };
+
+const PASSWORD_RESET_REQUEST_NETWORK_ERROR: PasswordResetRequestErrors = {
+  non_field_errors: ["No pudimos conectar con el servidor. Probá de nuevo."],
+};
+
+const PASSWORD_RESET_CONFIRM_NETWORK_ERROR: PasswordResetConfirmErrors = {
+  non_field_errors: ["No pudimos conectar con el servidor. Probá de nuevo."],
+};
+
+const PASSWORD_RESET_REQUEST_ERROR_KEYS = [
+  "email",
+  "non_field_errors",
+] as const;
+
+function parsePasswordResetRequestErrors(
+  body: unknown,
+): PasswordResetRequestErrors {
+  const errors: PasswordResetRequestErrors = {};
+  if (!isRecord(body)) {
+    return { non_field_errors: ["No se pudo solicitar la recuperación."] };
+  }
+  for (const key of PASSWORD_RESET_REQUEST_ERROR_KEYS) {
+    const value = body[key];
+    if (isStringArray(value)) {
+      errors[key] = value;
+    }
+  }
+  return Object.keys(errors).length > 0
+    ? errors
+    : { non_field_errors: ["No se pudo solicitar la recuperación."] };
+}
+
+export async function requestPasswordReset(
+  payload: PasswordResetRequestPayload,
+): Promise<PasswordResetRequestResult> {
+  try {
+    const csrfToken = await fetchCsrfToken();
+    const response = await fetch(`${API_URL}/auth/password/reset/`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": csrfToken,
+      },
+      body: JSON.stringify(payload),
+    });
+    if (response.ok) {
+      return { ok: true };
+    }
+    const body: unknown = await response.json().catch(() => null);
+    return { ok: false, errors: parsePasswordResetRequestErrors(body) };
+  } catch {
+    return { ok: false, errors: PASSWORD_RESET_REQUEST_NETWORK_ERROR };
+  }
+}
+
+const PASSWORD_RESET_CONFIRM_ERROR_KEYS = [
+  "token",
+  "password",
+  "password_confirm",
+  "non_field_errors",
+] as const;
+
+function parsePasswordResetConfirmErrors(
+  body: unknown,
+): PasswordResetConfirmErrors {
+  const errors: PasswordResetConfirmErrors = {};
+  if (!isRecord(body)) {
+    return { non_field_errors: ["No se pudo restablecer la contraseña."] };
+  }
+  for (const key of PASSWORD_RESET_CONFIRM_ERROR_KEYS) {
+    const value = body[key];
+    if (isStringArray(value)) {
+      errors[key] = value;
+    }
+  }
+  return Object.keys(errors).length > 0
+    ? errors
+    : { non_field_errors: ["No se pudo restablecer la contraseña."] };
+}
+
+export async function confirmPasswordReset(
+  payload: PasswordResetConfirmPayload,
+): Promise<PasswordResetConfirmResult> {
+  try {
+    const csrfToken = await fetchCsrfToken();
+    const response = await fetch(`${API_URL}/auth/password/reset/confirm/`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": csrfToken,
+      },
+      body: JSON.stringify(payload),
+    });
+    if (response.ok) {
+      return { ok: true };
+    }
+    const body: unknown = await response.json().catch(() => null);
+    return { ok: false, errors: parsePasswordResetConfirmErrors(body) };
+  } catch {
+    return { ok: false, errors: PASSWORD_RESET_CONFIRM_NETWORK_ERROR };
+  }
+}

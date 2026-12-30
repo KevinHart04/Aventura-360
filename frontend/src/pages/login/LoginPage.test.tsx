@@ -8,6 +8,12 @@ const CSRF_RESPONSE = {
   json: () => Promise.resolve({ csrfToken: "tok" }),
 };
 
+const ME_RESPONSE = {
+  ok: false,
+  status: 401,
+  json: () => Promise.resolve({ detail: "Not authenticated" }),
+};
+
 function jsonResponse(ok: boolean, body: unknown) {
   return { ok, json: () => Promise.resolve(body) };
 }
@@ -28,6 +34,8 @@ afterEach(() => {
 });
 
 test("muestra el formulario con los campos de email y contraseña", () => {
+  const fetchMock = vi.fn().mockResolvedValueOnce(ME_RESPONSE);
+  vi.stubGlobal("fetch", fetchMock);
   render(<LoginPage />);
 
   expect(
@@ -45,6 +53,8 @@ test("muestra el formulario con los campos de email y contraseña", () => {
 });
 
 test("tiene los enlaces para volver al inicio y para registrarse", () => {
+  const fetchMock = vi.fn().mockResolvedValueOnce(ME_RESPONSE);
+  vi.stubGlobal("fetch", fetchMock);
   render(<LoginPage />);
 
   expect(
@@ -56,9 +66,19 @@ test("tiene los enlaces para volver al inicio y para registrarse", () => {
   );
 });
 
-test("envía los datos con el token CSRF y confirma el inicio de sesión", async () => {
+test("envía los datos con el token CSRF y redirige al inicio tras login", async () => {
+  const replaceMock = vi.fn();
+  const originalLocation = window.location;
+  vi.stubGlobal(
+    "window",
+    Object.assign({}, window, {
+      location: Object.assign({}, originalLocation, { replace: replaceMock }),
+    }),
+  );
+
   const fetchMock = vi
     .fn()
+    .mockResolvedValueOnce(ME_RESPONSE)
     .mockResolvedValueOnce(CSRF_RESPONSE)
     .mockResolvedValueOnce(jsonResponse(true, {}));
   vi.stubGlobal("fetch", fetchMock);
@@ -66,9 +86,10 @@ test("envía los datos con el token CSRF y confirma el inicio de sesión", async
 
   fillAndSubmit();
 
-  expect(await screen.findByRole("status")).toHaveTextContent(
-    "Ya iniciaste sesión",
-  );
+  await vi.waitFor(() => {
+    expect(replaceMock).toHaveBeenCalledWith("/");
+  });
+
   expect(fetchMock).toHaveBeenLastCalledWith(
     expect.stringMatching(/\/auth\/login\/$/),
     expect.objectContaining({
@@ -84,15 +105,14 @@ test("envía los datos con el token CSRF y confirma el inicio de sesión", async
 });
 
 test("muestra el error de credenciales inválidas que devuelve el backend", async () => {
-  vi.stubGlobal(
-    "fetch",
-    vi
-      .fn()
-      .mockResolvedValueOnce(CSRF_RESPONSE)
-      .mockResolvedValueOnce(
-        jsonResponse(false, { non_field_errors: ["Credenciales inválidas."] }),
-      ),
-  );
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(ME_RESPONSE)
+    .mockResolvedValueOnce(CSRF_RESPONSE)
+    .mockResolvedValueOnce(
+      jsonResponse(false, { non_field_errors: ["Credenciales inválidas."] }),
+    );
+  vi.stubGlobal("fetch", fetchMock);
   render(<LoginPage />);
 
   fillAndSubmit();
@@ -103,15 +123,14 @@ test("muestra el error de credenciales inválidas que devuelve el backend", asyn
 });
 
 test("muestra el error de campo específico y marca el input como inválido", async () => {
-  vi.stubGlobal(
-    "fetch",
-    vi
-      .fn()
-      .mockResolvedValueOnce(CSRF_RESPONSE)
-      .mockResolvedValueOnce(
-        jsonResponse(false, { email: ["Ingresá un correo válido."] }),
-      ),
-  );
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(ME_RESPONSE)
+    .mockResolvedValueOnce(CSRF_RESPONSE)
+    .mockResolvedValueOnce(
+      jsonResponse(false, { email: ["Ingresá un correo válido."] }),
+    );
+  vi.stubGlobal("fetch", fetchMock);
   render(<LoginPage />);
 
   fillAndSubmit();
@@ -130,7 +149,11 @@ test("muestra el error de campo específico y marca el input como inválido", as
 });
 
 test("avisa cuando no se puede conectar con el servidor", async () => {
-  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network")));
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(ME_RESPONSE)
+    .mockRejectedValueOnce(new Error("network"));
+  vi.stubGlobal("fetch", fetchMock);
   render(<LoginPage />);
 
   fillAndSubmit();
@@ -141,7 +164,11 @@ test("avisa cuando no se puede conectar con el servidor", async () => {
 });
 
 test("deshabilita el botón mientras se envía", async () => {
-  vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => undefined)));
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(ME_RESPONSE)
+    .mockReturnValueOnce(new Promise(() => undefined));
+  vi.stubGlobal("fetch", fetchMock);
   render(<LoginPage />);
 
   fillAndSubmit();

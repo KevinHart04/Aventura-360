@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import heroImage from "../../assets/aventura360-hero.png";
 import logoImage from "../../assets/aventura360-logo.png";
 import arrowIcon from "../../assets/icon-arrow-left.svg";
@@ -5,7 +6,25 @@ import { LoginForm } from "./LoginForm";
 import { SocialLoginButtons } from "./SocialLoginButtons";
 import styles from "./LoginPage.module.css";
 
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000/api";
+
 export function LoginPage() {
+  useEffect(() => {
+    async function checkAuth() {
+      try {
+        const res = await fetch(`${API_URL}/auth/me/`, {
+          credentials: "include",
+        });
+        if (res.ok) {
+          window.location.replace("/");
+        }
+      } catch {
+        // Si falla, no hay sesión o error de red, mostramos el login
+      }
+    }
+    void checkAuth();
+  }, []);
+
   return (
     <div className={styles.page}>
       <aside className={styles.hero}>
@@ -36,6 +55,9 @@ export function LoginPage() {
           </p>
           <LoginForm />
           <SocialLoginButtons />
+          <p className={styles.forgotPassword}>
+            <a href="/recuperar">¿Olvidaste tu contraseña?</a>
+          </p>
           <p className={styles.registerPrompt}>
             ¿No tenés una cuenta?{" "}
             <a className={styles.registerLink} href="/registro">

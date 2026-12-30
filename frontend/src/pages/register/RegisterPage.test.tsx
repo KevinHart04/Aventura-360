@@ -8,6 +8,12 @@ const CSRF_RESPONSE = {
   json: () => Promise.resolve({ csrfToken: "tok" }),
 };
 
+const ME_RESPONSE = {
+  ok: false,
+  status: 401,
+  json: () => Promise.resolve({ detail: "Not authenticated" }),
+};
+
 function jsonResponse(ok: boolean, body: unknown) {
   return { ok, json: () => Promise.resolve(body) };
 }
@@ -34,6 +40,8 @@ afterEach(() => {
 });
 
 test("muestra el formulario con todos los campos del diseño", () => {
+  const fetchMock = vi.fn().mockResolvedValueOnce(ME_RESPONSE);
+  vi.stubGlobal("fetch", fetchMock);
   render(<RegisterPage />);
 
   expect(
@@ -52,6 +60,8 @@ test("muestra el formulario con todos los campos del diseño", () => {
 });
 
 test("tiene los enlaces para volver al inicio y para iniciar sesión", () => {
+  const fetchMock = vi.fn().mockResolvedValueOnce(ME_RESPONSE);
+  vi.stubGlobal("fetch", fetchMock);
   render(<RegisterPage />);
 
   expect(
@@ -62,9 +72,19 @@ test("tiene los enlaces para volver al inicio y para iniciar sesión", () => {
   ).toHaveAttribute("href", "/login");
 });
 
-test("envía los datos con el token CSRF y confirma el registro", async () => {
+test("envía los datos con el token CSRF y redirige al inicio tras registro", async () => {
+  const replaceMock = vi.fn();
+  const originalLocation = window.location;
+  vi.stubGlobal(
+    "window",
+    Object.assign({}, window, {
+      location: Object.assign({}, originalLocation, { replace: replaceMock }),
+    }),
+  );
+
   const fetchMock = vi
     .fn()
+    .mockResolvedValueOnce(ME_RESPONSE)
     .mockResolvedValueOnce(CSRF_RESPONSE)
     .mockResolvedValueOnce(jsonResponse(true, { id: 1 }));
   vi.stubGlobal("fetch", fetchMock);
@@ -72,9 +92,14 @@ test("envía los datos con el token CSRF y confirma el registro", async () => {
 
   fillAndSubmit();
 
-  expect(await screen.findByRole("status")).toHaveTextContent(
-    "Tu cuenta fue creada",
+  // Wait for the 2 second delay before redirect
+  await vi.waitFor(
+    () => {
+      expect(replaceMock).toHaveBeenCalledWith("/");
+    },
+    { timeout: 3000 },
   );
+
   expect(fetchMock).toHaveBeenLastCalledWith(
     expect.stringMatching(/\/auth\/register\/$/),
     expect.objectContaining({
@@ -92,17 +117,16 @@ test("envía los datos con el token CSRF y confirma el registro", async () => {
 });
 
 test("muestra los errores de cada campo que devuelve el backend", async () => {
-  vi.stubGlobal(
-    "fetch",
-    vi
-      .fn()
-      .mockResolvedValueOnce(CSRF_RESPONSE)
-      .mockResolvedValueOnce(
-        jsonResponse(false, {
-          email: ["Ya existe una cuenta con este correo."],
-        }),
-      ),
-  );
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(ME_RESPONSE)
+    .mockResolvedValueOnce(CSRF_RESPONSE)
+    .mockResolvedValueOnce(
+      jsonResponse(false, {
+        email: ["Ya existe una cuenta con este correo."],
+      }),
+    );
+  vi.stubGlobal("fetch", fetchMock);
   render(<RegisterPage />);
 
   fillAndSubmit();
@@ -121,7 +145,11 @@ test("muestra los errores de cada campo que devuelve el backend", async () => {
 });
 
 test("avisa cuando no se puede conectar con el servidor", async () => {
-  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network")));
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(ME_RESPONSE)
+    .mockRejectedValueOnce(new Error("network"));
+  vi.stubGlobal("fetch", fetchMock);
   render(<RegisterPage />);
 
   fillAndSubmit();
@@ -132,7 +160,11 @@ test("avisa cuando no se puede conectar con el servidor", async () => {
 });
 
 test("deshabilita el botón mientras se envía", async () => {
-  vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise(() => undefined)));
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(ME_RESPONSE)
+    .mockReturnValueOnce(new Promise(() => undefined));
+  vi.stubGlobal("fetch", fetchMock);
   render(<RegisterPage />);
 
   fillAndSubmit();

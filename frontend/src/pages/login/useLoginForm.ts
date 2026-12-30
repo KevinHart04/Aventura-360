@@ -26,6 +26,7 @@ export function useLoginForm() {
     const result = await loginAccount(values);
     if (result.ok) {
       setStatus("success");
+      window.location.replace("/");
       return;
     }
     setErrors(result.errors);
