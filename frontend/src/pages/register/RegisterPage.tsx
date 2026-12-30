@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import heroImage from "../../assets/aventura360-hero.png";
 import logoImage from "../../assets/aventura360-logo.png";
 import arrowIcon from "../../assets/icon-arrow-left.svg";
@@ -5,7 +6,25 @@ import { RegisterForm } from "./RegisterForm";
 import { SocialLoginButtons } from "../login/SocialLoginButtons";
 import styles from "./RegisterPage.module.css";
 
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000/api";
+
 export function RegisterPage() {
+  useEffect(() => {
+    async function checkAuth() {
+      try {
+        const res = await fetch(`${API_URL}/auth/me/`, {
+          credentials: "include",
+        });
+        if (res.ok) {
+          window.location.replace("/");
+        }
+      } catch {
+        // Si falla, no hay sesión o error de red, mostramos el registro
+      }
+    }
+    void checkAuth();
+  }, []);
+
   return (
     <div className={styles.page}>
       <aside className={styles.hero}>

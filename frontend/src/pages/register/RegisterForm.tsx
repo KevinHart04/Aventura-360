@@ -48,14 +48,6 @@ const ACCOUNT_FIELDS: FieldConfig[] = [
 export function RegisterForm() {
   const { values, errors, status, setField, submit } = useRegisterForm();
 
-  if (status === "success") {
-    return (
-      <p className={styles.success} role="status">
-        ¡Tu cuenta fue creada! Ya iniciaste sesión.
-      </p>
-    );
-  }
-
   const renderField = (field: FieldConfig) => (
     <FormField
       key={field.name}
@@ -71,6 +63,14 @@ export function RegisterForm() {
       }}
     />
   );
+
+  if (status === "success") {
+    return (
+      <p className={styles.success} role="status">
+        Te registraste exitosamente, redirigiendo al inicio
+      </p>
+    );
+  }
 
   return (
     <form className={styles.form} onSubmit={submit}>

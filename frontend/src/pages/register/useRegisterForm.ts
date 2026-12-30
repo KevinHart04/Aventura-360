@@ -32,6 +32,9 @@ export function useRegisterForm() {
     const result = await registerAccount(values);
     if (result.ok) {
       setStatus("success");
+      setTimeout(() => {
+        window.location.replace("/");
+      }, 2000);
       return;
     }
     setErrors(result.errors);

@@ -3,15 +3,25 @@ import { CatalogPage } from "./pages/catalog/CatalogPage";
 import { HomePage } from "./pages/home/HomePage";
 import { LoginPage } from "./pages/login/LoginPage";
 import { RegisterPage } from "./pages/register/RegisterPage";
+import { PasswordResetRequestPage } from "./pages/password-reset/request/PasswordResetRequestPage";
+import { PasswordResetConfirmPage } from "./pages/password-reset/confirm/PasswordResetConfirmPage";
 
 export function Router() {
-  if (window.location.pathname === "/registro") {
+  const pathname = window.location.pathname;
+
+  if (pathname === "/registro") {
     return <RegisterPage />;
   }
-  if (window.location.pathname === "/login") {
+  if (pathname === "/login") {
     return <LoginPage />;
   }
-  if (window.location.pathname === "/catalogo") {
+  if (pathname === "/recuperar") {
+    return <PasswordResetRequestPage />;
+  }
+  if (pathname.startsWith("/recuperar/")) {
+    return <PasswordResetConfirmPage />;
+  }
+  if (pathname === "/catalogo") {
     return (
       <SiteLayout>
         <CatalogPage />

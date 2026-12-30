@@ -31,14 +31,6 @@ const ACCOUNT_FIELDS: FieldConfig[] = [
 export function LoginForm() {
   const { values, errors, status, setField, submit } = useLoginForm();
 
-  if (status === "success") {
-    return (
-      <p className={styles.success} role="status">
-        ¡Bienvenido de vuelta! Ya iniciaste sesión.
-      </p>
-    );
-  }
-
   const renderField = (field: FieldConfig) => (
     <FormField
       key={field.name}
