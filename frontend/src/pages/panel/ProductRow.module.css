@@ -1,0 +1,60 @@
+.row > * {
+  box-sizing: border-box;
+  height: 55px;
+  padding: 7px 11px;
+  border-bottom: 1px solid #f0ece3;
+}
+
+.disabledRow {
+  composes: row;
+  color: #6a7275;
+}
+
+.product {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.image {
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.disabledRow .image {
+  opacity: 0.5;
+}
+
+.price {
+  font-weight: 700;
+}
+
+.soldOut {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 15px;
+  color: #8f3a1c;
+}
+
+.published {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #dfe9da;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #2d4528;
+}
+
+.disabled {
+  composes: published;
+  background: #e9e6df;
+  color: #4c5558;
+}
+
+.actions {
+  text-align: right;
+}

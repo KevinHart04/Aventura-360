@@ -46,7 +46,7 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isStringArray(value: unknown): value is string[] {
+export function isStringArray(value: unknown): value is string[] {
   return (
     Array.isArray(value) && value.every((item) => typeof item === "string")
   );
@@ -68,7 +68,7 @@ function parseErrors(body: unknown): RegisterErrors {
     : { non_field_errors: ["No se pudo crear la cuenta."] };
 }
 
-async function fetchCsrfToken(): Promise<string> {
+export async function fetchCsrfToken(): Promise<string> {
   const response = await fetch(`${API_URL}/auth/csrf/`, {
     credentials: "include",
   });

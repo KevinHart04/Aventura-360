@@ -17,7 +17,7 @@ export interface Product {
 export type CatalogResult =
   { ok: true; count: number; products: Product[] } | { ok: false };
 
-function isPrice(value: unknown): value is string {
+export function isPrice(value: unknown): value is string {
   return typeof value === "string" && /^\d+(\.\d+)?$/.test(value);
 }
 

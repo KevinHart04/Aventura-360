@@ -1,0 +1,65 @@
+.layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-width: 1280px;
+  min-height: 100svh;
+  background: #fdfbf7;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: normal;
+  color: #2c3539;
+}
+
+.side {
+  border-right: 1px solid #eee9df;
+  background: #fff;
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  height: 76px;
+  padding: 0 32px;
+  border-bottom: 1px solid #eee9df;
+  color: inherit;
+}
+
+/* * El SVG viene al revés desde Figma, que lo da vuelta al mostrarlo */
+.logo {
+  display: block;
+  width: 124px;
+  height: 21px;
+  background: currentcolor;
+  mask: url("../../assets/logo-letters.svg") center / 100% 100% no-repeat;
+  transform: scaleY(-1);
+}
+
+.nav {
+  padding: 20px 10px;
+}
+
+.link {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 11px;
+  border-radius: 12px;
+  background: #fbf3ec;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+  color: #bd4f25;
+}
+
+.home:focus-visible,
+.link:focus-visible {
+  outline: 2px solid #d36135;
+  outline-offset: -2px;
+}
+
+.main {
+  padding: 28px 32px 48px;
+}

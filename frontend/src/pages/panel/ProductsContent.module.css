@@ -1,0 +1,29 @@
+.message {
+  padding: 120px 32px;
+  border: 1px solid #ebe6db;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: #5b6468;
+}
+
+.message a {
+  font-weight: 700;
+  color: #a8421c;
+}
+
+.message img {
+  border-radius: 20px;
+}
+
+.emptyTitle {
+  margin: 20px 0 12px;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: normal;
+  color: #2c3539;
+}
