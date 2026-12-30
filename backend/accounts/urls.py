@@ -14,4 +14,14 @@ urlpatterns = [
         name="auth-social-callback",
     ),
     path("me/", views.MeView.as_view(), name="auth-me"),
+    path(
+        "password/reset/",
+        views.PasswordResetRequestView.as_view(),
+        name="auth-password-reset-request",
+    ),
+    path(
+        "password/reset/confirm/",
+        views.PasswordResetConfirmView.as_view(),
+        name="auth-password-reset-confirm",
+    ),
 ]
