@@ -1,0 +1,30 @@
+/* * Queda a la vista aunque el producto esté al final de la lista */
+.notice {
+  position: sticky;
+  top: 16px;
+  z-index: 1;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+
+.success {
+  composes: notice;
+  background: #dfe9da;
+  color: #2d4528;
+}
+
+.error {
+  composes: notice;
+  background: #fbe4e1;
+  color: #8f1d17;
+}
+
+.notice a {
+  flex: none;
+  font-weight: 700;
+  color: inherit;
+}

@@ -1,0 +1,31 @@
+.disable {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: #4c5558;
+  cursor: pointer;
+}
+
+.enable {
+  composes: disable;
+  color: #3b5336;
+}
+
+.disable:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.disable:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #d36135;
+  outline-offset: 4px;
+}
+
+.disable[aria-disabled="true"] {
+  color: #6a7275;
+  text-decoration: none;
+  cursor: progress;
+}

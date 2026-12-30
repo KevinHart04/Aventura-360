@@ -1,0 +1,48 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 560px;
+  background: #fdfbf7;
+  color: #2c3539;
+  text-align: center;
+}
+
+.title {
+  margin: 20px 0 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 44px;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.text {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 28px;
+  color: #5b6468;
+}
+
+.back {
+  margin-top: 32px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  background: #d36135;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+  color: #fff;
+}
+
+.back:hover {
+  background: #bf532a;
+}
+
+.back:focus-visible {
+  outline: 2px solid #2c3539;
+  outline-offset: 2px;
+}

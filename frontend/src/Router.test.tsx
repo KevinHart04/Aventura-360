@@ -49,3 +49,27 @@ test.each(["/", "/catalogo"])("%s tiene menú y pie de página", (path) => {
   ).toBeInTheDocument();
   expect(screen.getByRole("contentinfo")).toBeInTheDocument();
 });
+
+test("un comprador no puede entrar al panel de productos", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(
+      Response.json({
+        id: 2,
+        email: "leo@example.com",
+        first_name: "Leo",
+        last_name: "Sosa",
+        is_staff: false,
+      }),
+    ),
+  );
+  window.history.pushState({}, "", "/panel/productos");
+
+  render(<Router />);
+
+  expect(
+    await screen.findByRole("heading", {
+      name: "No tenés permiso para entrar acá",
+    }),
+  ).toBeInTheDocument();
+});

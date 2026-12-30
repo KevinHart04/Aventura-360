@@ -1,0 +1,81 @@
+.dialog {
+  box-sizing: border-box;
+  width: 520px;
+  padding: 32px 34px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  text-align: left;
+  color: #2c3539;
+}
+
+.dialog::backdrop {
+  background: rgba(44, 53, 57, 0.55);
+}
+
+.title {
+  margin: 0 0 6px;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.text {
+  font-size: 16px;
+  line-height: 22px;
+  color: #5b6468;
+}
+
+.list {
+  margin: 16px 0 24px;
+  padding-left: 20px;
+}
+
+.list li {
+  padding: 5px 0;
+}
+
+.list li::marker {
+  color: #3b5336;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.confirm,
+.cancel {
+  padding: 11px 20px;
+  border: 1px solid #d36135;
+  border-radius: 12px;
+  background: #d36135;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cancel {
+  border-color: #cfc9bc;
+  background: #fff;
+  color: #2c3539;
+}
+
+.confirm:hover {
+  background: #bf532a;
+}
+
+.cancel:hover {
+  background: #faf8f3;
+}
+
+.confirm:focus-visible,
+.cancel:focus-visible {
+  outline: 2px solid #2c3539;
+  outline-offset: 2px;
+}
