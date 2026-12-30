@@ -1,13 +1,16 @@
 import secrets
 import urllib.parse
+from datetime import timedelta
 from typing import cast
 
 import requests
 from django.conf import settings
 from django.contrib.auth import login, logout
+from django.core.mail import send_mail
 from django.http import HttpResponseRedirect
 from django.middleware.csrf import get_token
 from django.shortcuts import redirect
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from rest_framework import status
@@ -17,9 +20,20 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import SocialAccount, User
-from .serializers import LoginSerializer, RegisterSerializer, UserSerializer
-from .throttling import LoginRateThrottle, RegisterRateThrottle
+from .models import PasswordResetToken, SocialAccount, User
+from .serializers import (
+    LoginSerializer,
+    PasswordResetConfirmSerializer,
+    PasswordResetRequestSerializer,
+    RegisterSerializer,
+    UserSerializer,
+)
+from .throttling import (
+    LoginRateThrottle,
+    PasswordResetConfirmRateThrottle,
+    PasswordResetRequestRateThrottle,
+    RegisterRateThrottle,
+)
 
 
 @method_decorator(ensure_csrf_cookie, name="dispatch")
@@ -335,3 +349,97 @@ class SocialAuthCallbackView(APIView):
             or (" ".join(parts[1:]) if len(parts) > 1 else "")
         )
         return first_name, last_name
+
+
+@method_decorator(csrf_protect, name="dispatch")
+class PasswordResetRequestView(APIView):
+    """Solicita un enlace de recuperación de contraseña.
+
+    - Permiso público (AllowAny): cualquiera puede solicitar recuperación.
+    - Rate limiting por IP para evitar abuso.
+    - Respuesta genérica: no revela si el email existe en el sistema.
+    - Solo envía email a usuarios con contraseña usable (no solo social login).
+    """
+
+    permission_classes = (AllowAny,)
+    throttle_classes = (PasswordResetRequestRateThrottle,)
+
+    def post(self, request: Request) -> Response:
+        serializer = PasswordResetRequestSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+
+        # El serializer maneja el envío del email internamente
+        # Sobrescribimos el método _send_reset_email para tener acceso al request
+        email = serializer.validated_data["email"].lower()
+
+        try:
+            user = User.objects.get(email__iexact=email)
+        except User.DoesNotExist:
+            # Respuesta genérica: no revelamos si el email existe
+            return Response({"detail": "Si el correo existe, recibirás instrucciones."})
+
+        if not user.has_usable_password():
+            # Usuario que solo usa login social: no enviamos email
+            # Respuesta genérica para no revelar el tipo de cuenta
+            return Response({"detail": "Si el correo existe, recibirás instrucciones."})
+
+        # Invalidar tokens previos no usados del usuario
+        PasswordResetToken.objects.filter(user=user, usado=False).update(usado=True)
+
+        # Crear nuevo token
+        token = secrets.token_urlsafe(32)
+        expira_en = timezone.now() + timedelta(hours=1)
+        PasswordResetToken.objects.create(user=user, token=token, expira_en=expira_en)
+
+        # Enviar email
+        self._send_reset_email(request, user, token)
+
+        return Response({"detail": "Si el correo existe, recibirás instrucciones."})
+
+    def _send_reset_email(self, request: Request, user: User, token: str) -> None:
+        """Envía el email con el enlace de recuperación."""
+        reset_url = f"{settings.PASSWORD_RESET_FRONTEND_URL}/recuperar/{token}"
+
+        subject = "Recuperá tu contraseña - Aventura 360"
+        message = (
+            f"Hola {user.first_name},\n\n"
+            f"Recibimos una solicitud para restablecer tu contraseña.\n"
+            f"Hacé clic en el siguiente enlace para crear una nueva contraseña:\n\n"
+            f"{reset_url}\n\n"
+            f"Este enlace expira en 1 hora y solo se puede usar una vez.\n"
+            f"Si no solicitaste esto, podés ignorar este email.\n\n"
+            f"Saludos,\n"
+            f"El equipo de Aventura 360"
+        )
+
+        send_mail(
+            subject=subject,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[user.email],
+            fail_silently=False,
+        )
+
+
+@method_decorator(csrf_protect, name="dispatch")
+class PasswordResetConfirmView(APIView):
+    """Confirma el restablecimiento de contraseña con el token.
+
+    - Permiso público (AllowAny): cualquiera con token válido puede usarlo.
+    - Rate limiting por IP.
+    - Valida token: existe, no expirado, no usado.
+    - Valida fortaleza de la nueva contraseña.
+    - Invalida el token tras uso exitoso.
+    """
+
+    permission_classes = (AllowAny,)
+    throttle_classes = (PasswordResetConfirmRateThrottle,)
+
+    def post(self, request: Request) -> Response:
+        serializer = PasswordResetConfirmSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(
+            {"detail": "Contraseña actualizada correctamente. Ya podés iniciar sesión."},
+            status=status.HTTP_200_OK,
+        )

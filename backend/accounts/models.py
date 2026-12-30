@@ -79,3 +79,43 @@ class SocialAccount(models.Model):
 
     def __str__(self) -> str:
         return f"{self.proveedor}:{self.provider_id} -> {self.usuario.email}"
+
+
+class PasswordResetToken(models.Model):
+    """Token de un solo uso para restablecer contraseña.
+
+    - Se genera al solicitar recuperación y se envía por email.
+    - Expira a los 60 minutos.
+    - Se invalida tras usarse una vez.
+    - No revela si el email existe (respuesta genérica).
+    """
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="password_reset_tokens",
+        verbose_name="usuario",
+    )
+    token = models.CharField("token", max_length=64, unique=True, db_index=True)
+    creado_en = models.DateTimeField("creado en", default=timezone.now)
+    expira_en = models.DateTimeField("expira en")
+    usado = models.BooleanField("usado", default=False)
+    usado_en = models.DateTimeField("usado en", null=True, blank=True)
+
+    class Meta:
+        verbose_name = "token de recuperación"
+        verbose_name_plural = "tokens de recuperación"
+        ordering = ("-creado_en",)
+
+    def __str__(self) -> str:
+        return f"Reset token for {self.user.email}"
+
+    def is_valid(self) -> bool:
+        """Verifica si el token sigue siendo válido (no expirado, no usado)."""
+        return not self.usado and timezone.now() < self.expira_en
+
+    def mark_used(self) -> None:
+        """Marca el token como usado."""
+        self.usado = True
+        self.usado_en = timezone.now()
+        self.save(update_fields=["usado", "usado_en"])

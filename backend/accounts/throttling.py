@@ -17,3 +17,19 @@ class LoginRateThrottle(SimpleRateThrottle):
     def get_cache_key(self, request: Request, _view: APIView) -> str:
         ip = self.get_ident(request)  # ! Limita intentos de login por IP
         return self.cache_format % {"scope": self.scope, "ident": ip}
+
+
+class PasswordResetRequestRateThrottle(SimpleRateThrottle):
+    scope = "password_reset_request"
+
+    def get_cache_key(self, request: Request, _view: APIView) -> str:
+        ip = self.get_ident(request)  # ! Limita solicitudes de recuperación por IP
+        return self.cache_format % {"scope": self.scope, "ident": ip}
+
+
+class PasswordResetConfirmRateThrottle(SimpleRateThrottle):
+    scope = "password_reset_confirm"
+
+    def get_cache_key(self, request: Request, _view: APIView) -> str:
+        ip = self.get_ident(request)  # ! Limita intentos de confirmación por IP
+        return self.cache_format % {"scope": self.scope, "ident": ip}
