@@ -8,9 +8,15 @@ interface ProductListProps {
   page: number;
   count: number;
   products: Product[];
+  query: string;
 }
 
-export function ProductList({ page, count, products }: ProductListProps) {
+export function ProductList({
+  page,
+  count,
+  products,
+  query,
+}: ProductListProps) {
   const first = (page - 1) * PAGE_SIZE + 1;
   const last = first + products.length - 1;
 
@@ -30,7 +36,11 @@ export function ProductList({ page, count, products }: ProductListProps) {
           </li>
         ))}
       </ul>
-      <Pagination page={page} totalPages={Math.ceil(count / PAGE_SIZE)} />
+      <Pagination
+        page={page}
+        totalPages={Math.ceil(count / PAGE_SIZE)}
+        query={query}
+      />
     </>
   );
 }

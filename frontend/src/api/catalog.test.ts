@@ -28,9 +28,31 @@ test("pide la página indicada y devuelve los productos con el total", async () 
   const result = await fetchProducts(2);
 
   expect(result).toEqual({ ok: true, count: 10, products: [PRODUCT] });
-  expect(fetchMock).toHaveBeenCalledWith(
-    expect.stringMatching(/\/catalog\/products\/\?page=2$/),
-  );
+  const url = new URL(fetchMock.mock.calls[0]?.[0] as string);
+  expect(url.pathname.endsWith("/catalog/products/")).toBe(true);
+  expect(url.searchParams.get("page")).toBe("2");
+  expect(url.searchParams.has("q")).toBe(false);
+});
+
+test("incluye el término de búsqueda cuando se indica", async () => {
+  const fetchMock = stubResponse(true, { count: 1, results: [PRODUCT] });
+
+  await fetchProducts(1, "  carpa  doble  ");
+
+  const url = fetchMock.mock.calls[0]?.[0] as string;
+  const params = new URL(url).searchParams;
+  expect(params.get("page")).toBe("1");
+  expect(params.get("q")).toBe("carpa  doble");
+});
+
+test("no incluye búsqueda vacía", async () => {
+  const fetchMock = stubResponse(true, { count: 0, results: [] });
+
+  await fetchProducts(1, "   ");
+
+  const url = fetchMock.mock.calls[0]?.[0] as string;
+  expect(url).toContain("page=1");
+  expect(url).not.toContain("q=");
 });
 
 test("un catálogo vacío es una respuesta válida", async () => {

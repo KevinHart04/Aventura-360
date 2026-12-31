@@ -6,9 +6,19 @@ const VISIBLE_PAGES = 4;
 interface PaginationProps {
   page: number;
   totalPages: number;
+  query: string;
 }
 
-export function Pagination({ page, totalPages }: PaginationProps) {
+function pageHref(page: number, query: string): string {
+  const params = new URLSearchParams();
+  if (query) {
+    params.set("q", query);
+  }
+  params.set("pagina", String(page));
+  return `?${params.toString()}`;
+}
+
+export function Pagination({ page, totalPages, query }: PaginationProps) {
   if (totalPages <= 1) {
     return null;
   }
@@ -26,7 +36,7 @@ export function Pagination({ page, totalPages }: PaginationProps) {
         <a
           key={number}
           className={styles.link}
-          href={`?pagina=${String(number)}`}
+          href={pageHref(number, query)}
           aria-current={number === page ? "page" : undefined}
         >
           {number}
@@ -36,7 +46,7 @@ export function Pagination({ page, totalPages }: PaginationProps) {
       {page < totalPages && (
         <a
           className={styles.link}
-          href={`?pagina=${String(page + 1)}`}
+          href={pageHref(page + 1, query)}
           aria-label="Página siguiente"
         >
           <img src={chevronIcon} alt="" width={20} height={20} />

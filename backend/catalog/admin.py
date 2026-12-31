@@ -6,12 +6,14 @@ from django.db.models import Field
 from django.forms import Field as FormField
 from django.http import HttpRequest, HttpResponse
 
-from .models import Product
+from .models import Product, SearchQueryRecord
 
 if TYPE_CHECKING:  # ? Truco para mypy: el [Product] solo existe al revisar tipos
     ProductModelAdmin = admin.ModelAdmin[Product]
+    SearchQueryRecordModelAdmin = admin.ModelAdmin[SearchQueryRecord]
 else:
     ProductModelAdmin = admin.ModelAdmin
+    SearchQueryRecordModelAdmin = admin.ModelAdmin
 
 
 @admin.register(Product)
@@ -56,3 +58,23 @@ class ProductAdmin(ProductModelAdmin):
 
     def has_delete_permission(self, _request: HttpRequest, _obj: Product | None = None) -> bool:
         return False  # ! Eliminar dejaría libre un SKU, y no se reutilizan
+
+
+@admin.register(SearchQueryRecord)
+class SearchQueryRecordAdmin(SearchQueryRecordModelAdmin):
+    list_display = ("term", "searched_at")
+    search_fields = ("term",)
+    readonly_fields = ("term", "searched_at")
+
+    def has_add_permission(self, _request: HttpRequest) -> bool:
+        return False
+
+    def has_change_permission(
+        self, _request: HttpRequest, _obj: SearchQueryRecord | None = None
+    ) -> bool:
+        return False
+
+    def has_delete_permission(
+        self, request: HttpRequest, _obj: SearchQueryRecord | None = None
+    ) -> bool:
+        return request.user.is_superuser

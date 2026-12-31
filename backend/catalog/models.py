@@ -6,6 +6,21 @@ from django.db import models
 
 from .validators import INVALID_PRICE, validate_sku
 
+MAX_SEARCH_TERM_LENGTH = 200
+
+
+class SearchQueryRecord(models.Model):
+    term = models.CharField("término", max_length=MAX_SEARCH_TERM_LENGTH)
+    searched_at = models.DateTimeField("buscado en", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "búsqueda"
+        verbose_name_plural = "búsquedas"
+        ordering = ("-searched_at", "id")
+
+    def __str__(self) -> str:
+        return self.term
+
 
 class Category(models.TextChoices):
     # TODO: sumar las que defina el equipo, estas son provisorias
