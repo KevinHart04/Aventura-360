@@ -267,6 +267,16 @@ def test_search_normalizes_control_characters(client: Client) -> None:
 
 
 @pytest.mark.django_db
+def test_search_replaces_tab_between_words(client: Client) -> None:
+    create_product(name="Carpa Cumbre 2P")
+
+    body = search_products(client, "carpa\tcumbre", page=1)
+
+    assert [item["name"] for item in body["results"]] == ["Carpa Cumbre 2P"]
+    assert list(SearchQueryRecord.objects.values_list("term", flat=True)) == ["carpa cumbre"]
+
+
+@pytest.mark.django_db
 def test_search_does_not_record_blank_term(client: Client) -> None:
     create_product(name="Carpa Cumbre 2P")
 

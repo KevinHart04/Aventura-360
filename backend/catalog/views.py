@@ -20,7 +20,7 @@ class CatalogPagination(PageNumberPagination):
 
 
 def normalize_search_term(value: str) -> str:
-    cleaned = "".join(ch for ch in value if unicodedata.category(ch) != "Cc")
+    cleaned = "".join(" " if unicodedata.category(ch) == "Cc" else ch for ch in value)
     return " ".join(cleaned.split()).lower()[:MAX_SEARCH_TERM_LENGTH]
 
 
